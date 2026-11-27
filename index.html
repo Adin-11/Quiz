@@ -1,508 +1,2123 @@
 <!doctype html>
-<html>
-
-<head>
-    <meta charset='utf-8'>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OOP MCQ Quiz</title>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Problem-Solving Using C (26BCA11) – Interactive MCQ Quiz</title>
+    <meta
+      name="description"
+      content="Interactive module-wise MCQ quiz extracted verbatim from the Srinivas University Problem-Solving Using C (26BCA11) question bank, featuring instant answer feedback and mobile support."
+    />
+    <meta property="og:title" content="Problem-Solving Using C (26BCA11) – Interactive MCQ Quiz" />
+    <meta
+      property="og:description"
+      content="Interactive module-wise MCQ quiz extracted verbatim from the Srinivas University Problem-Solving Using C (26BCA11) question bank, featuring instant answer feedback and mobile support."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background: #121212;
-            color: #e0e0e0;
-            margin: 0;
-            line-height: 1.6;
-            -webkit-tap-highlight-color: transparent;
-        }
+      :root {
+        --bg-canvas: #0b0e14;
+        --bg-surface: #131822;
+        --bg-elevated: #1a2130;
+        --bg-hover: #212a3b;
+        --border-hairline: #263042;
+        --border-strong: #37455f;
+        --text-primary: #f1f5f9;
+        --text-secondary: #9aa7bd;
+        --text-muted: #707e96;
+        --accent-blue: #2563eb;
+        --accent-blue-hover: #1d4ed8;
+        --correct-bg: rgba(16, 185, 129, 0.14);
+        --correct-border: #10b981;
+        --correct-text: #6ee7b7;
+        --wrong-bg: rgba(239, 68, 68, 0.14);
+        --wrong-border: #ef4444;
+        --wrong-text: #fca5a5;
+        --radius-card: 12px;
+        --radius-control: 8px;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
 
-        nav {
-            position: sticky;
-            top: 0;
-            background: #1e1e1e;
-            padding: 10px;
-            border-bottom: 1px solid #333;
-            display: flex;
-            overflow-x: auto;
-            white-space: nowrap;
-            gap: 8px;
-            z-index: 1000;
-            scrollbar-width: none; /* Firefox */
-        }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-        nav::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
 
-        nav button {
-            padding: 10px 18px;
-            background: #2b2b2b;
-            color: #fff;
-            border: 1px solid #555;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.55;
+        letter-spacing: 0.005em;
+        min-height: 100vh;
+      }
 
-        nav button:hover {
-            background: #3a3a3a;
-        }
+      .page-shell {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 20px 16px 64px;
+      }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 10px;
+      @media (min-width: 768px) {
+        .page-shell {
+          padding: 32px 24px 80px;
         }
+      }
 
-        .tab {
-            display: none;
-        }
+      /* Top Header */
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 32px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
 
-        .tab.active {
-            display: block;
-        }
+      .brand-title {
+        margin: 0;
+        font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+        text-wrap: balance;
+      }
 
-        .q {
-            background: #1c1c1c;
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 16px;
-            margin: 16px 0;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
+      .topbar-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
 
-        .q-text {
-            font-weight: bold;
-            margin-bottom: 12px;
-            display: block;
-            font-size: 1.05rem;
-        }
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
 
-        label {
-            display: flex;
-            align-items: center;
-            padding: 12px;
-            margin: 8px 0;
-            background: #262626;
-            border: 1px solid #444;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s;
-            font-size: 0.95rem;
-        }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: var(--radius-control);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: 1px solid transparent;
+        transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
 
-        label:hover {
-            background: #333;
-        }
+      .btn:focus-visible,
+      .tab-btn:focus-visible,
+      .option-btn:focus-visible {
+        outline: 2px solid #60a5fa;
+        outline-offset: 2px;
+      }
 
-        input[type="radio"] {
-            margin-right: 12px;
-            transform: scale(1.2);
-        }
+      .btn-primary {
+        background-color: var(--accent-blue);
+        color: #ffffff;
+      }
 
-        .correct {
-            background: #1f6f3d !important;
-            border-color: #2ecc71 !important;
-            color: #fff;
-        }
+      .btn-primary:hover {
+        background-color: var(--accent-blue-hover);
+      }
 
-        .wrong {
-            background: #8b2d2d !important;
-            border-color: #e74c3c !important;
-            color: #fff;
-        }
+      .btn-secondary {
+        background-color: var(--bg-elevated);
+        border-color: var(--border-hairline);
+        color: var(--text-primary);
+      }
 
-        .res {
-            margin-top: 10px;
-            font-weight: bold;
-        }
+      .btn-secondary:hover {
+        background-color: var(--bg-hover);
+        border-color: var(--border-strong);
+      }
 
-        @media (max-width: 600px) {
-            .q { padding: 12px; }
-            label { padding: 10px; font-size: 0.9rem; }
-            .q-text { font-size: 1rem; }
+      .intro-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 24px;
+        margin-top: 16px;
+        margin-bottom: 18px;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 0.9375rem;
+        color: var(--text-secondary);
+      }
+
+      .live-stats {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .live-stats strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      /* Module Tabs */
+      .tabs-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background-color: rgba(11, 14, 20, 0.92);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        margin: 0 -16px 24px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      @media (min-width: 768px) {
+        .tabs-nav {
+          margin: 0 0 28px;
+          padding: 12px 0;
+          background-color: rgba(11, 14, 20, 0.95);
         }
+      }
+
+      .tabs-list {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .tabs-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--border-hairline);
+        background-color: var(--bg-elevated);
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .tab-btn:hover {
+        background-color: var(--bg-hover);
+        color: var(--text-primary);
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background-color: var(--accent-blue);
+        border-color: var(--accent-blue);
+        color: #ffffff;
+      }
+
+      .tab-count {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        opacity: 0.85;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Module Heading */
+      .module-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-bottom: 18px;
+      }
+
+      .module-title {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .module-meta {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Question List */
+      .questions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .question-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 18px 16px;
+      }
+
+      @media (min-width: 768px) {
+        .question-card {
+          padding: 22px 24px;
+        }
+      }
+
+      .question-prompt {
+        margin: 0;
+        font-size: 1.03125rem;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--text-primary);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .question-code {
+        margin: 12px 0 0;
+        padding: 12px 14px;
+        background-color: #0b0e14;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-control);
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: #e2e8f0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-x: auto;
+      }
+
+      .options-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .option-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 14px;
+        text-align: left;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-control);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        line-height: 1.45;
+        cursor: pointer;
+        transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .option-btn:hover:not(:disabled) {
+        background-color: var(--bg-hover);
+        border-color: var(--border-strong);
+      }
+
+      .option-btn:disabled {
+        cursor: default;
+      }
+
+      .option-text {
+        white-space: pre-wrap;
+        word-break: break-word;
+        flex: 1;
+      }
+
+      .option-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .option-btn.is-correct {
+        background-color: var(--correct-bg);
+        border-color: var(--correct-border);
+        color: #ecfdf5;
+      }
+
+      .option-btn.is-correct .option-status {
+        color: var(--correct-text);
+      }
+
+      .option-btn.is-wrong {
+        background-color: var(--wrong-bg);
+        border-color: var(--wrong-border);
+        color: #fef2f2;
+      }
+
+      .option-btn.is-wrong .option-status {
+        color: var(--wrong-text);
+      }
+
+      .option-btn.is-dimmed {
+        opacity: 0.65;
+      }
+
+      .feedback-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: var(--radius-control);
+        font-size: 0.875rem;
+        line-height: 1.45;
+        border: 1px solid transparent;
+      }
+
+      .feedback-banner.correct {
+        background-color: var(--correct-bg);
+        border-color: rgba(16, 185, 129, 0.4);
+        color: var(--correct-text);
+      }
+
+      .feedback-banner.wrong {
+        background-color: var(--wrong-bg);
+        border-color: rgba(239, 68, 68, 0.4);
+        color: var(--wrong-text);
+      }
+
+      .feedback-banner strong {
+        color: var(--text-primary);
+      }
+
+      /* Footer Action & Score Panel */
+      .module-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .score-panel {
+        margin-top: 24px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 20px 18px;
+      }
+
+      @media (min-width: 768px) {
+        .score-panel {
+          padding: 24px;
+        }
+      }
+
+      .score-panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-bottom: 16px;
+      }
+
+      .score-panel-title {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+      }
+
+      .score-overall {
+        font-family: var(--font-mono);
+        font-size: 0.9375rem;
+        color: var(--correct-text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .score-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      @media (min-width: 640px) {
+        .score-grid {
+          grid-template-columns: repeat(5, 1fr);
+        }
+      }
+
+      .score-cell {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-control);
+        padding: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .score-cell-label {
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+        margin-bottom: 4px;
+      }
+
+      .score-cell-value {
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn,
+        .tab-btn,
+        .option-btn {
+          transition: none;
+        }
+      }
     </style>
-</head>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <h1 class="brand-title">Problem-Solving Using C (26BCA11)</h1>
+        <div class="topbar-meta" id="overallProgressText">0 / 100 Answered · Score 0</div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary" id="topShowScoreBtn">Show Score</button>
+        </div>
+      </header>
 
-<body>
-    <nav>
-        <button onclick="show('I')">Module I</button>
-        <button onclick="show('II')">Module II</button>
-        <button onclick="show('III')">Module III</button>
-        <button onclick="show('IV')">Module IV</button>
-        <button onclick="show('V')">Module V</button>
-    </nav>
+      <div class="intro-row">
+        <p class="subtitle">
+          Click a module tab, select answers, get instant feedback, then show your score.
+        </p>
+        <div class="live-stats" id="moduleProgressText">
+          Module 1 · <strong>0 / 20</strong> answered · Score <strong>0</strong>
+        </div>
+      </div>
 
-    <div class="container">
-        <!-- MODULE I -->
-        <div id='I' class='tab active'>
-            <div class='q'>
-                <span class='q-text'>1. What are the basic run-time entities in an object-oriented system.<br>a) Object<br>b) Encapsulation<br>c) Dynamic Binding<br>d) Polymorphism</span>
-                <label><input type=radio name='I0' onclick="check(this,'a')"> a) Object</label>
-                <label><input type=radio name='I0' onclick="check(this,'a')"> b) Encapsulation</label>
-                <label><input type=radio name='I0' onclick="check(this,'a')"> c) Dynamic Binding</label>
-                <label><input type=radio name='I0' onclick="check(this,'a')"> d) Polymorphism</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>2. What is the wrapping up of data and functions into a single unit?<br>a) Dynamic Binding<br>b) Polymorphism<br>c) Inheritance<br>d) Encapsulation</span>
-                <label><input type=radio name='I1' onclick="check(this,'d')"> a) Dynamic Binding</label>
-                <label><input type=radio name='I1' onclick="check(this,'d')"> b) Polymorphism</label>
-                <label><input type=radio name='I1' onclick="check(this,'d')"> c) Inheritance</label>
-                <label><input type=radio name='I1' onclick="check(this,'d')"> d) Encapsulation</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>3. What is the operator which is used to define the member functions outside the class?<br>a) $<br>b) ::<br>c) &<br>d) *Z</span>
-                <label><input type=radio name='I2' onclick="check(this,'b')"> a) $</label>
-                <label><input type=radio name='I2' onclick="check(this,'b')"> b) ::</label>
-                <label><input type=radio name='I2' onclick="check(this,'b')"> c) &</label>
-                <label><input type=radio name='I2' onclick="check(this,'b')"> d) *Z</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>4. How would you solve the problem of accessing the member function getdata (int a, float b) of a class?<br>a) getdata(100, 25.5)<br>b) x.getdata(100, 25.5)<br>c) x=getdata(100,25.5)<br>d) getdata()</span>
-                <label><input type=radio name='I3' onclick="check(this,'b')"> a) getdata(100, 25.5)</label>
-                <label><input type=radio name='I3' onclick="check(this,'b')"> b) x.getdata(100, 25.5)</label>
-                <label><input type=radio name='I3' onclick="check(this,'b')"> c) x=getdata(100,25.5)</label>
-                <label><input type=radio name='I3' onclick="check(this,'b')"> d) getdata()</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>5. How would you solve the problem of using an object and accessing a member function displayInfo() of a class?<br>a) displayInfo();<br>b) object.displayInfo();<br>c) object = displayInfo();<br>d) displayInfo(object);</span>
-                <label><input type=radio name='I4' onclick="check(this,'b')"> a) displayInfo();</label>
-                <label><input type=radio name='I4' onclick="check(this,'b')"> b) object.displayInfo();</label>
-                <label><input type=radio name='I4' onclick="check(this,'b')"> c) object = displayInfo();</label>
-                <label><input type=radio name='I4' onclick="check(this,'b')"> d) displayInfo(object);</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>6. What is the function that has full access rights to the private members of a class although it is not a member of the class?<br>a) Constant Member Function<br>b) Private Member Function<br>c) Protected Member Function<br>d) Friend Function</span>
-                <label><input type=radio name='I5' onclick="check(this,'d')"> a) Constant Member Function</label>
-                <label><input type=radio name='I5' onclick="check(this,'d')"> b) Private Member Function</label>
-                <label><input type=radio name='I5' onclick="check(this,'d')"> c) Protected Member Function</label>
-                <label><input type=radio name='I5' onclick="check(this,'d')"> d) Friend Function</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>7. Identify the term used for a function defined inside a class.<br>a) Member Variable<br>b) Member Function<br>c) Class Function<br>d) Static Function</span>
-                <label><input type=radio name='I6' onclick="check(this,'b')"> a) Member Variable</label>
-                <label><input type=radio name='I6' onclick="check(this,'b')"> b) Member Function</label>
-                <label><input type=radio name='I6' onclick="check(this,'b')"> c) Class Function</label>
-                <label><input type=radio name='I6' onclick="check(this,'b')"> d) Static Function</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>8. Identify the concept that facilitates objects of one class to acquire the properties of another class.<br>a) Polymorphism<br>b) Inheritance<br>c) Message Passing<br>d) Encapsulation</span>
-                <label><input type=radio name='I7' onclick="check(this,'b')"> a) Polymorphism</label>
-                <label><input type=radio name='I7' onclick="check(this,'b')"> b) Inheritance</label>
-                <label><input type=radio name='I7' onclick="check(this,'b')"> c) Message Passing</label>
-                <label><input type=radio name='I7' onclick="check(this,'b')"> d) Encapsulation</label>
-                <div class='res'></div>
-            </div>
+      <nav class="tabs-nav" aria-label="Quiz modules">
+        <div class="tabs-list" role="tablist" id="moduleTabs"></div>
+      </nav>
+
+      <main id="quizMain">
+        <div class="module-header">
+          <h2 class="module-title" id="moduleHeading">MODULE-1 — OBJECTIVE TYPE OF QUESTIONS (MCQ)</h2>
+          <span class="module-meta" id="moduleQuestionCount">20 Questions</span>
         </div>
 
-        <!-- MODULE II -->
-        <div id='II' class='tab'>
-            <div class='q'>
-                <span class='q-text'>1. What is a constructor?<br>a) A function that initializes objects<br>b) A function that destroys objects<br>c) A type of variable<br>d) A class method</span>
-                <label><input type=radio name='II0' onclick="check(this,'a')"> a) A function that initializes objects</label>
-                <label><input type=radio name='II0' onclick="check(this,'a')"> b) A function that destroys objects</label>
-                <label><input type=radio name='II0' onclick="check(this,'a')"> c) A type of variable</label>
-                <label><input type=radio name='II0' onclick="check(this,'a')"> d) A class method</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>2. What is a destructor?<br>a) A function that initializes objects<br>b) A function that frees memory and cleans up<br>c) A type of constructor<br>d) A type of operator</span>
-                <label><input type=radio name='II1' onclick="check(this,'b')"> a) A function that initializes objects</label>
-                <label><input type=radio name='II1' onclick="check(this,'b')"> b) A function that frees memory and cleans up</label>
-                <label><input type=radio name='II1' onclick="check(this,'b')"> c) A type of constructor</label>
-                <label><input type=radio name='II1' onclick="check(this,'b')"> d) A type of operator</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>3. Which of the following is true for constructors with default arguments?<br>a) They can only take one argument<br>b) They are called automatically with no arguments if no argument is passed<br>c) They cannot be overloaded<br>d) They destroy objects</span>
-                <label><input type=radio name='II2' onclick="check(this,'b')"> a) They can only take one argument</label>
-                <label><input type=radio name='II2' onclick="check(this,'b')"> b) They are called automatically with no arguments if no argument is passed</label>
-                <label><input type=radio name='II2' onclick="check(this,'b')"> c) They cannot be overloaded</label>
-                <label><input type=radio name='II2' onclick="check(this,'b')"> d) They destroy objects</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>4. Which operator can be overloaded in C++?<br>a) Assignment operator<br>b) Arithmetic operators<br>c) Comparison operators<br>d) All of the above</span>
-                <label><input type=radio name='II3' onclick="check(this,'d')"> a) Assignment operator</label>
-                <label><input type=radio name='II3' onclick="check(this,'d')"> b) Arithmetic operators</label>
-                <label><input type=radio name='II3' onclick="check(this,'d')"> c) Comparison operators</label>
-                <label><input type=radio name='II3' onclick="check(this,'d')"> d) All of the above</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>5. Which of the following is NOT a rule for overloading operators?<br>a) You cannot change the number of operands<br>b) You cannot overload certain operators (like ::, sizeof)<br>c) The operator must always return a value<br>d) Overloading operators is always done using member functions</span>
-                <label><input type=radio name='II4' onclick="check(this,'d')"> a) You cannot change the number of operands</label>
-                <label><input type=radio name='II4' onclick="check(this,'d')"> b) You cannot overload certain operators (like ::, sizeof)</label>
-                <label><input type=radio name='II4' onclick="check(this,'d')"> c) The operator must always return a value</label>
-                <label><input type=radio name='II4' onclick="check(this,'d')"> d) Overloading operators is always done using member functions</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>6. What is a copy constructor?<br>a) A constructor that deletes objects<br>b) A constructor that copies the values of an existing object<br>c) A constructor that allocates memory only<br>d) A constructor that overloads operators</span>
-                <label><input type=radio name='II5' onclick="check(this,'b')"> a) A constructor that deletes objects</label>
-                <label><input type=radio name='II5' onclick="check(this,'b')"> b) A constructor that copies the values of an existing object</label>
-                <label><input type=radio name='II5' onclick="check(this,'b')"> c) A constructor that allocates memory only</label>
-                <label><input type=radio name='II5' onclick="check(this,'b')"> d) A constructor that overloads operators</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>7. What is the purpose of operator overloading?<br>a) To remove operators from programs<br>b) To allow operators to work with user-defined data types<br>c) To increase program size<br>d) To avoid using functions</span>
-                <label><input type=radio name='II6' onclick="check(this,'b')"> a) To remove operators from programs</label>
-                <label><input type=radio name='II6' onclick="check(this,'b')"> b) To allow operators to work with user-defined data types</label>
-                <label><input type=radio name='II6' onclick="check(this,'b')"> c) To increase program size</label>
-                <label><input type=radio name='II6' onclick="check(this,'b')"> d) To avoid using functions</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>8. What is the main purpose of a destructor?<br>a) To copy objects<br>b) To allocate memory<br>c) To free memory and clean resources<br>d) To overload operators</span>
-                <label><input type=radio name='II7' onclick="check(this,'c')"> a) To copy objects</label>
-                <label><input type=radio name='II7' onclick="check(this,'c')"> b) To allocate memory</label>
-                <label><input type=radio name='II7' onclick="check(this,'c')"> c) To free memory and clean resources</label>
-                <label><input type=radio name='II7' onclick="check(this,'c')"> d) To overload operators</label>
-                <div class='res'></div>
-            </div>
+        <div class="questions-list" id="questionsContainer" role="tabpanel"></div>
+
+        <div class="module-footer">
+          <button type="button" class="btn btn-secondary" id="resetModuleBtn">Reset Module</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-secondary" id="resetAllBtn">Reset All Modules</button>
+            <button type="button" class="btn btn-primary" id="bottomShowScoreBtn">Show Score</button>
+          </div>
         </div>
 
-        <!-- MODULE III -->
-        <div id='III' class='tab'>
-            <div class='q'>
-                <span class='q-text'>1. What is meant by function overloading in C++?<br>a) Using different function names<br>b) Using the same function name with different parameters<br>c) Using only one parameter<br>d) Using global variables</span>
-                <label><input type=radio name='III0' onclick="check(this,'b')"> a) Using different function names</label>
-                <label><input type=radio name='III0' onclick="check(this,'b')"> b) Using the same function name with different parameters</label>
-                <label><input type=radio name='III0' onclick="check(this,'b')"> c) Using only one parameter</label>
-                <label><input type=radio name='III0' onclick="check(this,'b')"> d) Using global variables</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>2. What is meant by “single inheritance” in C++?<br>a) A derived class inherits from only one base class<br>b) A derived class inherits from multiple base classes<br>c) A base class inherits from derived class<br>d) Multiple classes inherit from multiple base classes</span>
-                <label><input type=radio name='III1' onclick="check(this,'a')"> a) A derived class inherits from only one base class</label>
-                <label><input type=radio name='III1' onclick="check(this,'a')"> b) A derived class inherits from multiple base classes</label>
-                <label><input type=radio name='III1' onclick="check(this,'a')"> c) A base class inherits from derived class</label>
-                <label><input type=radio name='III1' onclick="check(this,'a')"> d) Multiple classes inherit from multiple base classes</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>3. What is meant by “multilevel inheritance” in C++?<br>a) One class inherits from multiple classes<br>b) A class inherits from another class, which itself inherits from another class<br>c) Multiple classes inherit from one class<br>d) No class inherits from another</span>
-                <label><input type=radio name='III2' onclick="check(this,'b')"> a) One class inherits from multiple classes</label>
-                <label><input type=radio name='III2' onclick="check(this,'b')"> b) A class inherits from another class, which itself inherits from another class</label>
-                <label><input type=radio name='III2' onclick="check(this,'b')"> c) Multiple classes inherit from one class</label>
-                <label><input type=radio name='III2' onclick="check(this,'b')"> d) No class inherits from another</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>4. How does inheritance support code reusability in C++?<br>a) By deleting base class members<br>b) By allowing derived classes to reuse properties and functions of base classes<br>c) By preventing class creation<br>d) By restricting function access</span>
-                <label><input type=radio name='III3' onclick="check(this,'b')"> a) By deleting base class members</label>
-                <label><input type=radio name='III3' onclick="check(this,'b')"> b) By allowing derived classes to reuse properties and functions of base classes</label>
-                <label><input type=radio name='III3' onclick="check(this,'b')"> c) By preventing class creation</label>
-                <label><input type=radio name='III3' onclick="check(this,'b')"> d) By restricting function access</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>5. What is the purpose of using the colon(:) symbol in C++ inheritance?<br>a) It terminates the class definition<br>b) It indicates that a derived class inherits from a base class<br>c) It declares a member function<br>d) It defines a variable</span>
-                <label><input type=radio name='III4' onclick="check(this,'b')"> a) It terminates the class definition</label>
-                <label><input type=radio name='III4' onclick="check(this,'b')"> b) It indicates that a derived class inherits from a base class</label>
-                <label><input type=radio name='III4' onclick="check(this,'b')"> c) It declares a member function</label>
-                <label><input type=radio name='III4' onclick="check(this,'b')"> d) It defines a variable</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>6. What is meant by private members in C++ inheritance?<br>a) Members accessible by all classes<br>b) Members not accessible in derived classes<br>c) Members accessible only in derived classes<br>d) Members accessible everywhere</span>
-                <label><input type=radio name='III5' onclick="check(this,'b')"> a) Members accessible by all classes</label>
-                <label><input type=radio name='III5' onclick="check(this,'b')"> b) Members not accessible in derived classes</label>
-                <label><input type=radio name='III5' onclick="check(this,'b')"> c) Members accessible only in derived classes</label>
-                <label><input type=radio name='III5' onclick="check(this,'b')"> d) Members accessible everywhere</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>7. What is the role of the base class constructor when a derived class object is created in C++?<br>a) Initializes base class members first<br>b) Initializes derived class members first<br>c) Only derived class constructor is called<br>d) No constructor is called</span>
-                <label><input type=radio name='III6' onclick="check(this,'a')"> a) Initializes base class members first</label>
-                <label><input type=radio name='III6' onclick="check(this,'a')"> b) Initializes derived class members first</label>
-                <label><input type=radio name='III6' onclick="check(this,'a')"> c) Only derived class constructor is called</label>
-                <label><input type=radio name='III6' onclick="check(this,'a')"> d) No constructor is called</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>8. What is the purpose of the protected access specifier in C++ inheritance?<br>a) It allows access only within the same function<br>b) It allows access only outside the class<br>c) It allows access within the class and derived classes<br>d) It prevents access everywhere</span>
-                <label><input type=radio name='III7' onclick="check(this,'c')"> a) It allows access only within the same function</label>
-                <label><input type=radio name='III7' onclick="check(this,'c')"> b) It allows access only outside the class</label>
-                <label><input type=radio name='III7' onclick="check(this,'c')"> c) It allows access within the class and derived classes</label>
-                <label><input type=radio name='III7' onclick="check(this,'c')"> d) It prevents access everywhere</label>
-                <div class='res'></div>
-            </div>
-        </div>
-
-        <!-- MODULE IV -->
-        <div id='IV' class='tab'>
-            <div class='q'>
-                <span class='q-text'>1. What would happen if a base class function is not declared virtual and accessed using a base class pointer?<br>a) Derived function is called<br>b) Base function is called<br>c) Both functions are called<br>d) Compilation error</span>
-                <label><input type=radio name='IV0' onclick="check(this,'b')"> a) Derived function is called</label>
-                <label><input type=radio name='IV0' onclick="check(this,'b')"> b) Base function is called</label>
-                <label><input type=radio name='IV0' onclick="check(this,'b')"> c) Both functions are called</label>
-                <label><input type=radio name='IV0' onclick="check(this,'b')"> d) Compilation error</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>2. What changes would you make to enable runtime polymorphism in a base class?<br>a) Add static keyword<br>b) Add friend keyword<br>c) Add virtual keyword<br>d) Add inline keyword</span>
-                <label><input type=radio name='IV1' onclick="check(this,'c')"> a) Add static keyword</label>
-                <label><input type=radio name='IV1' onclick="check(this,'c')"> b) Add friend keyword</label>
-                <label><input type=radio name='IV1' onclick="check(this,'c')"> c) Add virtual keyword</label>
-                <label><input type=radio name='IV1' onclick="check(this,'c')"> d) Add inline keyword</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>3. What would happen if you instantiate a class containing a pure virtual function?<br>a) Object created successfully<br>b) Runtime error<br>c) Compilation error<br>d) Warning only</span>
-                <label><input type=radio name='IV2' onclick="check(this,'c')"> a) Object created successfully</label>
-                <label><input type=radio name='IV2' onclick="check(this,'c')"> b) Runtime error</label>
-                <label><input type=radio name='IV2' onclick="check(this,'c')"> c) Compilation error</label>
-                <label><input type=radio name='IV2' onclick="check(this,'c')"> d) Warning only</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>4. What approach would you use to dynamically create multiple objects at runtime?<br>a) Using static keyword<br>b) Using new operator<br>c) Using const keyword<br>d) Using register keyword</span>
-                <label><input type=radio name='IV3' onclick="check(this,'b')"> a) Using static keyword</label>
-                <label><input type=radio name='IV3' onclick="check(this,'b')"> b) Using new operator</label>
-                <label><input type=radio name='IV3' onclick="check(this,'b')"> c) Using const keyword</label>
-                <label><input type=radio name='IV3' onclick="check(this,'b')"> d) Using register keyword</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>5. What would happen if virtual keyword is removed from an overridden function?<br>a) Late binding occurs<br>b) Early binding occurs<br>c) Both bindings occur<br>d) Error</span>
-                <label><input type=radio name='IV4' onclick="check(this,'b')"> a) Late binding occurs</label>
-                <label><input type=radio name='IV4' onclick="check(this,'b')"> b) Early binding occurs</label>
-                <label><input type=radio name='IV4' onclick="check(this,'b')"> c) Both bindings occur</label>
-                <label><input type=radio name='IV4' onclick="check(this,'b')"> d) Error</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>6. Which pointer would you use to refer to the calling object inside a member function?<br>a) Self<br>b) This<br>c) Base<br>d) ref</span>
-                <label><input type=radio name='IV5' onclick="check(this,'b')"> a) Self</label>
-                <label><input type=radio name='IV5' onclick="check(this,'b')"> b) This</label>
-                <label><input type=radio name='IV5' onclick="check(this,'b')"> c) Base</label>
-                <label><input type=radio name='IV5' onclick="check(this,'b')"> d) ref</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>7. What would happen if a base class pointer points to a derived class object and the function is virtual?<br>a) Base version executes<br>b) Derived version executes<br>c) Both execute<br>d) None</span>
-                <label><input type=radio name='IV6' onclick="check(this,'b')"> a) Base version executes</label>
-                <label><input type=radio name='IV6' onclick="check(this,'b')"> b) Derived version executes</label>
-                <label><input type=radio name='IV6' onclick="check(this,'b')"> c) Both execute</label>
-                <label><input type=radio name='IV6' onclick="check(this,'b')"> d) None</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>8. What would you include to prevent a class from being instantiated but allow inheritance?<br>a) Static constructor<br>b) Friend function<br>c) Pure virtual function<br>d) Inline function</span>
-                <label><input type=radio name='IV7' onclick="check(this,'c')"> a) Static constructor</label>
-                <label><input type=radio name='IV7' onclick="check(this,'c')"> b) Friend function</label>
-                <label><input type=radio name='IV7' onclick="check(this,'c')"> c) Pure virtual function</label>
-                <label><input type=radio name='IV7' onclick="check(this,'c')"> d) Inline function</label>
-                <div class='res'></div>
-            </div>
-        </div>
-
-        <!-- MODULE V -->
-        <div id='V' class='tab'>
-            <div class='q'>
-                <span class='q-text'>1. How would you improve the flexibility of your code using template classes?<br>a) Code readability<br>b) Ease in coding<br>c) Code reusability<br>d) Modularity in code</span>
-                <label><input type=radio name='V0' onclick="check(this,'c')"> a) Code readability</label>
-                <label><input type=radio name='V0' onclick="check(this,'c')"> b) Ease in coding</label>
-                <label><input type=radio name='V0' onclick="check(this,'c')"> c) Code reusability</label>
-                <label><input type=radio name='V0' onclick="check(this,'c')"> d) Modularity in code</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>2. Predict what would happen if you use a template to generate multiple versions of a class for different types like int, float, and double. What would these classes handle?<br>a) Different data types<br>b) Different variables<br>c) Same data types<br>d) Different identifiers</span>
-                <label><input type=radio name='V1' onclick="check(this,'a')"> a) Different data types</label>
-                <label><input type=radio name='V1' onclick="check(this,'a')"> b) Different variables</label>
-                <label><input type=radio name='V1' onclick="check(this,'a')"> c) Same data types</label>
-                <label><input type=radio name='V1' onclick="check(this,'a')"> d) Different identifiers</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>3. How would you use a template class in C++ if you need a class that works with multiple generic data types? What capability does the template class provide?<br>a) It can have More than one generic data type<br>b) It can have Only one generic data type<br>c) It can have At most two data types<br>d) It can have Only generic type of integers and not characters</span>
-                <label><input type=radio name='V2' onclick="check(this,'a')"> a) It can have More than one generic data type</label>
-                <label><input type=radio name='V2' onclick="check(this,'a')"> b) It can have Only one generic data type</label>
-                <label><input type=radio name='V2' onclick="check(this,'a')"> c) It can have At most two data types</label>
-                <label><input type=radio name='V2' onclick="check(this,'a')"> d) It can have Only generic type of integers and not characters</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>4. What would you consider when choosing the correct syntax for a throw statement?<br>a) Throw()<br>b) throw[exception]<br>c) throw { }<br>d) throw(exception)</span>
-                <label><input type=radio name='V3' onclick="check(this,'d')"> a) Throw()</label>
-                <label><input type=radio name='V3' onclick="check(this,'d')"> b) throw[exception]</label>
-                <label><input type=radio name='V3' onclick="check(this,'d')"> c) throw { }</label>
-                <label><input type=radio name='V3' onclick="check(this,'d')"> d) throw(exception)</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>5. What would happen if you use the same data type multiple times while creating objects from a template class?<br>a) new class template is generated each time for the same data type.<br>b) The compiler generates only one class definition for that data type and reuses it for all objects.<br>c) It results in a compilation error due to duplicate data types.<br>d) The program will terminate at runtime due to type ambiguity.</span>
-                <label><input type=radio name='V4' onclick="check(this,'b')"> a) new class template is generated each time for the same data type.</label>
-                <label><input type=radio name='V4' onclick="check(this,'b')"> b) The compiler generates only one class definition for that data type and reuses it for all objects.</label>
-                <label><input type=radio name='V4' onclick="check(this,'b')"> c) It results in a compilation error due to duplicate data types.</label>
-                <label><input type=radio name='V4' onclick="check(this,'b')"> d) The program will terminate at runtime due to type ambiguity.</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>6. What would be the statement used to catch all the exceptions?<br>a) catch{…}<br>b) catch[…]<br>c) catch(…)<br>d) catch( void x)</span>
-                <label><input type=radio name='V5' onclick="check(this,'c')"> a) catch{…}</label>
-                <label><input type=radio name='V5' onclick="check(this,'c')"> b) catch[…]</label>
-                <label><input type=radio name='V5' onclick="check(this,'c')"> c) catch(…)</label>
-                <label><input type=radio name='V5' onclick="check(this,'c')"> d) catch( void x)</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>7. What can be passed by non-type template parameters during compile-time?<br>a) int<br>b) constant expression<br>c) float<br>d) char</span>
-                <label><input type=radio name='V6' onclick="check(this,'b')"> a) int</label>
-                <label><input type=radio name='V6' onclick="check(this,'b')"> b) constant expression</label>
-                <label><input type=radio name='V6' onclick="check(this,'b')"> c) float</label>
-                <label><input type=radio name='V6' onclick="check(this,'b')"> d) char</label>
-                <div class='res'></div>
-            </div>
-            <div class='q'>
-                <span class='q-text'>8. What approach would you use to include statements that may cause a program to terminate abnormally in C++ exception handling?<br>a) Try block<br>b) Catch block<br>c) Finally block<br>d) Throw block</span>
-                <label><input type=radio name='V7' onclick="check(this,'a')"> a) Try block</label>
-                <label><input type=radio name='V7' onclick="check(this,'a')"> b) Catch block</label>
-                <label><input type=radio name='V7' onclick="check(this,'a')"> c) Finally block</label>
-                <label><input type=radio name='V7' onclick="check(this,'a')"> d) Throw block</label>
-                <div class='res'></div>
-            </div>
-        </div>
+        <section class="score-panel" id="scorePanel" hidden aria-live="polite">
+          <div class="score-panel-head">
+            <h3 class="score-panel-title">Quiz Score Summary</h3>
+            <span class="score-overall" id="scoreOverallText">0 / 100 (0%)</span>
+          </div>
+          <div class="score-grid" id="scoreGrid"></div>
+        </section>
+      </main>
     </div>
 
     <script>
-        function show(id) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            window.scrollTo(0, 0); // Reset scroll to top when changing modules
+      (function () {
+        "use strict";
+
+        const MODULES = [
+          {
+            id: "module-1",
+            tabLabel: "Module 1",
+            heading: "MODULE-1 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
+            questions: [
+              {
+                id: 1,
+                prompt:
+                  "1.Which of the following terms describes a step-by-step representation of a solution to a given problem?",
+                options: [
+                  "A. Algorithm",
+                  "B. Flowchart",
+                  "C. Pseudocode",
+                  "D. Instructions"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 2,
+                prompt: "2. What is the essential function that every C program must contain?",
+                options: [
+                  "A. main()",
+                  "B. User defined",
+                  "C. Built in",
+                  "D. #include"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 3,
+                prompt: "3. Which symbol is used to represent a decision in a flowchart?",
+                options: [
+                  "A. Circle",
+                  "B. Diamond",
+                  "C. Oval",
+                  "D. Rectangle"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 4,
+                prompt: "4. Which keyword is used to define a single character as a character data type?",
+                options: [
+                  "A. float",
+                  "B. int",
+                  "C. double",
+                  "D. char"
+                ],
+                correctIndex: 3
+              },
+              {
+                id: 5,
+                prompt: "5. Which is the integer constant among the options below?",
+                options: [
+                  "A. 3.145",
+                  "B. 34",
+                  "C. \"125\"",
+                  "D. None of the above"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 6,
+                prompt: "6.What are the sizes of float, double, and long double in bytes on most systems?",
+                options: [
+                  "A. 4 bytes , 8 bytes , 10 bytes",
+                  "B. 8 bytes, 10 bytes, 4 bytes",
+                  "C.10 bytes, 4 bytes, 16 bytes",
+                  "D. 2 bytes, 4 bytes, 8 bytes"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 7,
+                prompt: "7. Which character is used to begin a preprocessor directive in C?",
+                options: [
+                  "A. $",
+                  "B. #",
+                  "C. @",
+                  "D. &"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 8,
+                prompt: "8. Who developed the C programming language?",
+                options: [
+                  "A. Ken Thompson",
+                  "B. Martin Richards",
+                  "C. Dennis Ritchie",
+                  "D. Bjarne Stroustrup"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 9,
+                prompt: "9. What does a variable declaration tell the compiler?",
+                options: [
+                  "A. The color of the variable",
+                  "B. The variable name and the type of data it will hold",
+                  "C. The output of the program",
+                  "D. The number of statements in the program"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 10,
+                prompt: "10. Which of the following is a valid single character constant in C?",
+                options: [
+                  "A. 'A'",
+                  "B. \"A\"",
+                  "C. A",
+                  "D. 'AB'"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 11,
+                prompt: "11. How would you define a symbolic constant MAX with the value 100 in a C program?",
+                options: [
+                  "A. # define MAX = 100;",
+                  "B. #define MAX 100",
+                  "C. #define MAX = 100;",
+                  "D. define MAX = 100;"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 12,
+                prompt: "12.Complete the following C code to find the sum of two given variables.",
+                code: "int n = 10, m = 20;\nint sum;\nsum = _______;",
+                options: [
+                  "A. n - m",
+                  "B. n * m",
+                  "C. n / m",
+                  "D. n + m"
+                ],
+                correctIndex: 3
+              },
+              {
+                id: 13,
+                prompt: "13. How would you calculate the area of a circle in the following C program?",
+                code: "#define PI 3.14\nint main()\n{\n    float radius = 5, area;\n    area = _______;\n    printf(\"Area = %.2f\", area);\n}",
+                options: [
+                  "A. PI + radius + radius",
+                  "B. PI * radius * radius",
+                  "C. radius * radius",
+                  "D. PI / radius * radius"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 14,
+                prompt: "14. Identify the output of the following C code.",
+                code: "#define X 10\nint a = X + 5;\nprintf(\"%d\", a);",
+                options: [
+                  "A. 5",
+                  "B. 10",
+                  "C. 15",
+                  "D. X"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 15,
+                prompt: "15. How would you check whether the given string is a palindrome?",
+                code: "char str[] = \"madam\";",
+                options: [
+                  "A. Compare str with its reverse",
+                  "B. Sort the characters in str",
+                  "C. Count the characters in str",
+                  "D. Convert str into numbers"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 16,
+                prompt: "16. How would you write the following C statement to correctly store the student's grade?",
+                code: "char grade = \"A\";",
+                options: [
+                  "A. char grade = 'A';",
+                  "B. char grade = A;",
+                  "C. int grade = \"A\";",
+                  "D. char grade = (A);"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 17,
+                prompt: "17. How would you correct the error in this program?",
+                code: "#include <stdio.h>\nint main()\n{\n    printf(\"Welcome\");\n}\nreturn 0;",
+                options: [
+                  "A. Move return 0; inside main()",
+                  "B. Remove printf()",
+                  "C. Move #include inside main()",
+                  "D. Add another main()"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 18,
+                prompt: "18. How would you declare an integer variable x and assign the value 10 at the same time?",
+                options: [
+                  "A. int x = 10;",
+                  "B. x int = 10;",
+                  "C. int x;",
+                  "D. int = x 10;"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 19,
+                prompt: "19. What is the output of the following C program?",
+                code: "main()\n{\nint a = 10, b = 5, c;\nc = a + b;\nprintf(\"%d\", c);\n}",
+                options: [
+                  "A. 12",
+                  "B. 15",
+                  "C. 20",
+                  "D. 30"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 20,
+                prompt: "20. How would you correct the error in the following program?",
+                code: "int a = 10, b = 5;\nprintf(\"%d\", a + b)",
+                options: [
+                  "A. Add ; after printf()",
+                  "B. Add : after printf()",
+                  "C. Replace + with =",
+                  "D. Replace %d with %f"
+                ],
+                correctIndex: 0
+              }
+            ]
+          },
+          {
+            id: "module-2",
+            tabLabel: "Module 2",
+            heading: "MODULE-2 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
+            questions: [
+              {
+                id: 41,
+                prompt: "41. Which unary operator in C that increases the value of a variable by 1?",
+                options: [
+                  "A. --",
+                  "B. ++",
+                  "C. –",
+                  "D. +"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 42,
+                prompt: "42. Which operators in C are used for comparison and return a Boolean result?",
+                options: [
+                  "A. Arithmetic Operators",
+                  "B. Logical Operators",
+                  "C. Conditional Operator",
+                  "D. Relational Operators"
+                ],
+                correctIndex: 3
+              },
+              {
+                id: 43,
+                prompt: "43. Which of the following functions is used in C to display formatted output on the screen?",
+                options: [
+                  "A. prints()",
+                  "B. put()",
+                  "C. printf()",
+                  "D. scanf()"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 44,
+                prompt: "44. What is the purpose of the scanf() function?",
+                options: [
+                  "A. To display output on the screen",
+                  "B. To read input values from the user",
+                  "C. To perform mathematical calculations",
+                  "D. To make decisions in a program"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 45,
+                prompt: "45.What is type conversion in C?",
+                options: [
+                  "A. Changing variables into constants",
+                  "B. Converting a value from one data type to another",
+                  "C. Replacing operators with functions",
+                  "D. Declaring variables with multiple types"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 46,
+                prompt: "46.Which statement is used to test multiple conditions one after another?",
+                options: [
+                  "A. Simple if",
+                  "B. else-if ladder",
+                  "C. goto",
+                  "D. break"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 47,
+                prompt: "47.Which of the following is a logical AND operator in C?",
+                options: [
+                  "A. &",
+                  "B. &&",
+                  "C. ||",
+                  "D. !"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 48,
+                prompt: "48. Which of the following is the conditional operator in C?",
+                options: [
+                  "A. ::",
+                  "B. ??",
+                  "C. ?:",
+                  "D. &&"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 49,
+                prompt: "49. Which type of conversion is performed automatically by the compiler?",
+                options: [
+                  "A. Explicit conversion",
+                  "B. Implicit conversion",
+                  "C. Manual conversion",
+                  "D. Symbolic conversion"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 50,
+                prompt: "50. Which function is used to read a single character from the keyboard in C?",
+                options: [
+                  "A. getchar()",
+                  "B. gets()",
+                  "C. scanf()",
+                  "D. puts()"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 51,
+                prompt: "51. Which of the following C statements is used to declare a variable for storing a student's age?",
+                options: [
+                  "A. int student_age;",
+                  "B. int student-age;",
+                  "C. int 2student_age;",
+                  "D. int student age;"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 52,
+                prompt: "52. Why are = and == used differently in C?",
+                options: [
+                  "A. = compares values and == assigns values",
+                  "B. = assigns a value and == compares values",
+                  "C. Both are used only for assignment",
+                  "D. Both are used only for comparison"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 53,
+                prompt: "53. What is the purpose of the goto statement in C?",
+                options: [
+                  "A. To transfer control to a labelled statement",
+                  "B. To compare two values",
+                  "C. To perform multiplication",
+                  "D. To declare a constant"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 54,
+                prompt: "54. When does the logical AND operator (&&) produce a true result?",
+                options: [
+                  "A. When both conditions are true",
+                  "B. When either condition is true",
+                  "C. When both conditions are false",
+                  "D. When one condition is false"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 55,
+                prompt: "55. Why is %d used in printf() when displaying an integer?",
+                options: [
+                  "A. It indicates that the value is a character",
+                  "B. It indicates that the value is an integer",
+                  "C. It indicates that the value is a string",
+                  "D. It indicates that the value is a floating-point number"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 56,
+                prompt: "56. What is the main purpose of the switch statement in C?",
+                options: [
+                  "A. To select one block from multiple choices",
+                  "B. To perform repeated calculations",
+                  "C. To declare variables",
+                  "D. To read a character"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 57,
+                prompt: "57. How does an if-else statement differ from a simple if statement?",
+                options: [
+                  "A. It provides two alternative paths based on a condition",
+                  "B. It can only perform arithmetic operations",
+                  "C. It is used only for loops",
+                  "D. It cannot evaluate conditions"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 58,
+                prompt: "58. How does the % operator help when working with integers?",
+                options: [
+                  "A. It finds the quotient",
+                  "B. It finds the remainder",
+                  "C. It finds the product",
+                  "D. It finds the average"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 59,
+                prompt: "59. What is the main purpose of a simple if statement in C?",
+                options: [
+                  "A. To execute a statement when a condition is true",
+                  "B. To execute two statements repeatedly",
+                  "C. To declare a variable",
+                  "D. To perform arithmetic operations"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 60,
+                prompt: "60. What does the statement x += y + 1; represent in C?",
+                options: [
+                  "A. x = x + y + 1;",
+                  "B. x = y + 1;",
+                  "C. x = x + y;",
+                  "D. x = x + 1;"
+                ],
+                correctIndex: 0
+              }
+            ]
+          },
+          {
+            id: "module-3",
+            tabLabel: "Module 3",
+            heading: "MODULE-3 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
+            questions: [
+              {
+                id: 81,
+                prompt: "81. Identify the type of loop that tests the condition after executing the statements within the loop.",
+                options: [
+                  "A. while",
+                  "B. do-while",
+                  "C. for Loop",
+                  "D. if-else-if"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 82,
+                prompt: "82. What is the main idea of a while statement in C?",
+                options: [
+                  "A. It executes a block only once",
+                  "B. It repeats a block as long as the given condition remains true",
+                  "C. It is used only to declare variables",
+                  "D. It automatically sorts data"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 83,
+                prompt: "83.How does a do-while loop differ from a while loop?",
+                options: [
+                  "A. do-while cannot contain a condition",
+                  "B. while always executes at least twice",
+                  "C. do-while executes its body at least once before checking the condition",
+                  "D. do-while is used only with arrays"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 84,
+                prompt: "84. What is meant by an infinite loop?",
+                options: [
+                  "A.A loop that executes only once",
+                  "C. A loop that always terminates immediately",
+                  "D. A loop that continues indefinitely unless interrupted",
+                  "E. A loop that executes in reverse order"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 85,
+                prompt: "85. Which type of array in C allows storing data in multiple dimensions?",
+                options: [
+                  "A. Multi-Data Array",
+                  "B. Multi-Size Array",
+                  "C. Multi-Dimensional Array",
+                  "D. Multi-Byte Array"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 86,
+                prompt: "86.What is the main idea behind using an iteration control structure?",
+                options: [
+                  "A. To repeat a group of statements",
+                  "B. To declare variables",
+                  "C. To define functions",
+                  "D. To perform input operations"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 87,
+                prompt: "87.What is the effect of using break inside a loop?",
+                options: [
+                  "A. The current iteration is repeated",
+                  "B. The loop is terminated immediately",
+                  "C. The condition becomes permanently true",
+                  "D. The program automatically enters another loop"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 88,
+                prompt: "88.What is the main idea of a jump statement in a loop?",
+                options: [
+                  "A. To declare variables",
+                  "B. To transfer control to another part of the program",
+                  "C. To allocate memory",
+                  "D. To define a function"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 89,
+                prompt: "89.What is the purpose of initializing an array?",
+                options: [
+                  "A. To give initial values to its elements",
+                  "B. To remove its index numbers",
+                  "C. To convert it into a string",
+                  "D. To terminate the program"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 90,
+                prompt: "90. What is the main idea of a two-dimensional array?",
+                options: [
+                  "A. It stores only one character",
+                  "B. It organizes elements using rows and columns",
+                  "C. It can store only one value",
+                  "D. It cannot be accessed using indexes"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 91,
+                prompt: "91.How would you declare an array to hold five student marks and print the third element in C?",
+                options: [
+                  "A. int marks(5); printf(\"%d\", marks(3));",
+                  "B. int marks[5]; printf(\"%d\", marks[2]);",
+                  "C. int marks{5}; printf(\"%d\", marks{3});",
+                  "D. int marks<5>; printf(\"%d\", marks<2>);"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 92,
+                prompt: "92.Find the dimension of the array declared as int arr[10][5].",
+                options: [
+                  "A. 1",
+                  "B. 2",
+                  "C. 5",
+                  "D. 10"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 93,
+                prompt: "93.A program must print numbers from 1 to 5. Which loop condition correctly controls the repetition?",
+                options: [
+                  "A. i > 5",
+                  "B. i <= 5",
+                  "C. i == 0",
+                  "D. i < 0"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 94,
+                prompt: "94. Consider: i = 1;\n           while(i <= 3)\n           { printf(\"%d \", i); i++; } What is the output?",
+                options: [
+                  "A. 1 2",
+                  "B. 1 2 3",
+                  "C. 0 1 2",
+                  "D. 1 2 3 4"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 95,
+                prompt: "95.How would you declare a string named ‘name’?",
+                options: [
+                  "A. string name;",
+                  "B. char name [20];",
+                  "C. int name [20];",
+                  "D. text name;"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 96,
+                prompt: "96. Consider: for(i=1; i<=5; i++). How many times will the loop execute?",
+                options: [
+                  "A. 4",
+                  "B. 5",
+                  "C. 7",
+                  "D. 10"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 97,
+                prompt: "97. Given the string \"HELLO\", which character is accessed by str[1]?",
+                options: [
+                  "A. H",
+                  "B. E",
+                  "C. L",
+                  "D. O"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 98,
+                prompt: "98. What would happen if the following code executes?",
+                code: "char s[] = \"ABC\"; s[0] = 'X';",
+                options: [
+                  "A. The string becomes \"XBC\"",
+                  "B. The string becomes \"AXC\"",
+                  "C. The string becomes \"ABX\"",
+                  "D. The string remains unchanged"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 99,
+                prompt: "99. A matrix is declared as int A[3][4]. How many elements can it store?",
+                options: [
+                  "A. 7",
+                  "B. 12",
+                  "C. 16",
+                  "D. 24"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 100,
+                prompt: "100. Marks of 5 students in 3 subjects are stored using rows for students. Which array is suitable?",
+                options: [
+                  "A. int marks[5][3]",
+                  "B. int marks[3]",
+                  "C. char marks[5]",
+                  "D. int marks[1][15]"
+                ],
+                correctIndex: 0
+              }
+            ]
+          },
+          {
+            id: "module-4",
+            tabLabel: "Module 4",
+            heading: "MODULE-4 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
+            questions: [
+              {
+                id: 121,
+                prompt: "121.What is the return type of the following function?",
+                code: "float average(int a, int b) {\nreturn (a+b)/2.0;\n    }",
+                options: [
+                  "A.int",
+                  "B. void",
+                  "C. float",
+                  "D. char"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 122,
+                prompt: "122.What would you do if you need a local variable in a C function to use automatic storage behavior?",
+                options: [
+                  "A. Declare it as static",
+                  "B. Declare it as auto",
+                  "C. Declare it as extern",
+                  "D. Declare it as register"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 123,
+                prompt: "123.What is the issue with the following C function?",
+                code: "int calculate()\n{\nint a = 10;\n}",
+                options: [
+                  "A. Returns 10",
+                  "B. Returns 0",
+                  "C. No return statement",
+                  "D. Returns 1"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 124,
+                prompt: "124.What approach would you use when a variable declared outside a function needs to be accessed inside that function?",
+                options: [
+                  "A. Use the extern storage class",
+                  "B. Use the auto storage class",
+                  "C. Use the register storage class",
+                  "D. Use the static storage class"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 125,
+                prompt: "125.A program needs a variable that is accessible only within display(). Where should it be declared?",
+                options: [
+                  "A. Outside all functions",
+                  "B. Inside display()",
+                  "C. Inside main() only",
+                  "D. In another source file"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 126,
+                prompt: "126.Which call correctly invokes the function?",
+                code: "int square(int n);",
+                options: [
+                  "A. square;",
+                  "B. square();",
+                  "C. square(5);",
+                  "D. call square(5);"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 127,
+                prompt: "127.Which function category is represented below?",
+                code: "int sum(int a, int b) {\n    return a+b;\n}",
+                options: [
+                  "A. function without arguments, without return value",
+                  "B. function with arguments, without return value",
+                  "C. function without arguments, with return value",
+                  "D. function with arguments, with return value"
+                ],
+                correctIndex: 3
+              },
+              {
+                id: 128,
+                prompt: "128.What would happen when the following divide() function is called?",
+                code: "int divide()\n{\n    int a = 20, b = 10;\n    return a / b;\n}",
+                options: [
+                  "A. It returns 2",
+                  "B. It returns 10",
+                  "C. It returns 20",
+                  "D. It produces a compilation error"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 129,
+                prompt: "129.What happens when the following display() function is called with the value 10?",
+                code: "void display(int n)\n{\n    printf(\"%d\", n);\n}",
+                options: [
+                  "A. It prints 10 and returns no value",
+                  "B. It returns 10 without displaying it",
+                  "C. It prints 0 and returns 10",
+                  "D. It produces a compilation error"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 130,
+                prompt: "130.What happens when the following square() function is called with the value 5?",
+                code: "int square(int n)\n{\n    return n * n;\n}",
+                options: [
+                  "A. It prints 25",
+                  "B. It returns 25",
+                  "C. It returns 5",
+                  "D. It produces an error"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 131,
+                prompt: "131.How would you declare the variable x in the following function to give it automatic storage behavior?",
+                code: "void func()\n{\n    int x = 5;\n}",
+                options: [
+                  "A. static int x = 5;",
+                  "B. auto int x = 5;",
+                  "C. extern int x = 5;",
+                  "D. register int x = 5;"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 132,
+                prompt: "132.What happens when the following add() function is called with 5 and 3?",
+                code: "int add(int a, int b)\n{\n    return a + b;\n}",
+                options: [
+                  "A. It prints 8",
+                  "B. It returns 8",
+                  "C. It returns 5",
+                  "D. It returns no value"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 133,
+                prompt: "133.A function does not accept arguments but returns an integer result. Which form is suitable?",
+                options: [
+                  "A. void get()",
+                  "B. int get()",
+                  "C. void get(int n)",
+                  "D.int get(int n)"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 134,
+                prompt: "134.What would happen when the following user-defined function display() is called ?",
+                code: "void display()\n{\n    int a = 5, b = 4;\n    printf(\"%d\", a * b);\n}",
+                options: [
+                  "A. The function displays 20",
+                  "B. The function returns 20",
+                  "C. The function receives 5 and 4 as arguments",
+                  "D. The function produces a compilation error"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 135,
+                prompt: "135.Identify the storage class of ‘a’ in the following code.",
+                code: "void func()\n{\n    int a;\n    Static int b;\n    extern int c;\n}",
+                options: [
+                  "A. a–auto",
+                  "B. a–static",
+                  "C. a–extern",
+                  "D. a–register"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 136,
+                prompt: "136.What happens when the function greatNum() is called?",
+                code: "int greatNum(){\n    return (10 > 20) ? 10 : 20;\n}",
+                options: [
+                  "A. The function returns 10",
+                  "B. The function returns 20",
+                  "C. The function returns 0",
+                  "D. The function produces a compilation error"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 137,
+                prompt: "137.What you should do if the following function needs to return a decimal value?",
+                code: "average()\n{\n    float a = 10.5, b = 20.5;\n    return (a + b) / 2;\n}",
+                options: [
+                  "A. Declare average() with a float return type",
+                  "B. Declare average() with an int return type",
+                  "C. Declare average() with a void return type",
+                  "D. Declare average() with a char return type"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 138,
+                prompt: "138.Which variable can be accessed inside the function display() in the following C program?",
+                code: "int x = 10;\nvoid display()\n{\n    int y = 20;\n    printf(\"%d %d\", x, y);\n}",
+                options: [
+                  "A. Only x can be accessed",
+                  "B. Only y can be accessed",
+                  "C. Both x and y can be accessed",
+                  "D. Neither x nor y can be accessed"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 139,
+                prompt: "139.What would happen when the function count() is called twice?",
+                code: "void count()\n{\n    static int n = 1;\n    printf(\"%d \", n);\n    n++;\n}",
+                options: [
+                  "A. The function displays 1 1",
+                  "B. The function displays 1 2",
+                  "C. The function displays 2 2",
+                  "D. The function displays 2 1"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 140,
+                prompt: "140.How would you declare a local variable if it needs to retain its value between successive function calls?",
+                options: [
+                  "A. Declare it as auto",
+                  "B. Declare it as static",
+                  "C. Declare it as extern",
+                  "D. Declare it as register"
+                ],
+                correctIndex: 1
+              }
+            ]
+          },
+          {
+            id: "module-5",
+            tabLabel: "Module 5",
+            heading: "MODULE-5 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
+            questions: [
+              {
+                id: 161,
+                prompt: "161.Identify the statement that writes formatted data into a file.",
+                options: [
+                  "A. printf(fp, \"%d\", n);",
+                  "B. scanf(fp, \"%d\", &n);",
+                  "C. fprintf(fp, \"%d\", n);",
+                  "D. fscanf(fp, \"%d\", &n);"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 162,
+                prompt: "162.How would you initialize a structure variable named student with roll number 101, name \"Ravi\", and marks 85?",
+                options: [
+                  "A. student = {101, \"Ravi\", 85};",
+                  "B. struct student = (101, \"Ravi\", 85);",
+                  "C. student (101, \"Ravi\", 85);",
+                  "D. student -> {101, \"Ravi\", 85};"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 163,
+                prompt: "163.A program needs to store details of 5 books. Which declaration is appropriate?",
+                options: [
+                  "A. struct Book b;",
+                  "B. struct Book b[5];",
+                  "C. union Book b[5];",
+                  "D. Book[5] b;"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 164,
+                prompt: "164.Which statement accesses the name member of student?",
+                options: [
+                  "A. student->name",
+                  "B. student.name",
+                  "C. student:name",
+                  "D. name.student"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 165,
+                prompt: "165.A program needs to store either a student's age or GPA using the same memory location. Which is suitable?",
+                options: [
+                  "A. Structure",
+                  "B. Union",
+                  "C. Array",
+                  "D. Function"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 166,
+                prompt: "166.Identify the statement that opens data.txt for appending.",
+                options: [
+                  "A. fp = fopen(\"data.txt\", \"r\");",
+                  "B. fp = fopen(\"data.txt\", \"w\");",
+                  "C. fp = fopen(\"data.txt\", \"a\");",
+                  "D. fp = fopen(\"data.txt\", \"r+\");"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 167,
+                prompt: "167.Which approach would you use to compare two structure variables containing student details in C?",
+                options: [
+                  "A. Compare individual members",
+                  "B. Compare using == directly",
+                  "C. Use sizeof() only",
+                  "D. Use fopen()"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 168,
+                prompt: "168.Which statement changes the marks of student ‘s’ to 95?",
+                options: [
+                  "A. s.marks = 95;",
+                  "B. s->marks = 95;",
+                  "C. marks.s = 95;",
+                  "D. s:marks = 95;"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 169,
+                prompt: "169.If u.x = 25 and then u.y = 10.5 in a union, which value is currently stored?",
+                options: [
+                  "A. Both values independently",
+                  "B. Only x",
+                  "C. Only y",
+                  "D. Neither"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 170,
+                prompt: "170.A student structure contains marks[5]. Which expression accesses the third mark?",
+                options: [
+                  "A. s.marks[2]",
+                  "B. s.marks[3]",
+                  "C. s[2].marks",
+                  "D. s.marks(2)"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 171,
+                prompt: "171.Find the statement that assigns 25 to the age member of structure variable s.",
+                options: [
+                  "A. s->age = 25;",
+                  "B. s.age = 25;",
+                  "C. s:age = 25;",
+                  "D. age.s = 25;"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 172,
+                prompt: "172.Identify the declaration suitable for storing 10 employee records.",
+                options: [
+                  "A. struct Employee e;",
+                  "B. struct Employee e[10];",
+                  "C. union Employee e[10];",
+                  "D. struct Employee[10] e;"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 173,
+                prompt: "173.Which code would you use to display a student's marks stored in a structure?",
+                options: [
+                  "A. printf(\"%d\", s.marks);",
+                  "B. printf(\"%d\", marks);",
+                  "C. scanf(\"%d\", s.marks);",
+                  "D. printf(\"%s\", s.marks);"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 174,
+                prompt: "174.Identify the statement that correctly accesses the marks of student ‘s’.",
+                code: "struct Student {\n    int marks;\n};\nstruct Student s;",
+                options: [
+                  "A. s->marks",
+                  "B. s.marks",
+                  "C. s:marks",
+                  "D. s::marks"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 175,
+                prompt: "175.Which statement writes name into file fp?",
+                code: "char name[] = \"Ravi\";",
+                options: [
+                  "A. fgets(name, fp);",
+                  "B. fputs(name, fp);",
+                  "C. fgetc(name, fp);",
+                  "D. fscanf(name, fp);"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 176,
+                prompt: "176.Identify the statement that opens a file for writing.",
+                options: [
+                  "A. fp = fopen(\"data.txt\", \"r\");",
+                  "B. fp = fopen(\"data.txt\", \"w\");",
+                  "C. fp = fopen(\"data.txt\", \"a\");",
+                  "D. fp = fopen(\"data.txt\", \"r+\");"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 177,
+                prompt: "177.Which statement correctly initializes a structure variable?",
+                code: "struct Student {\n    int roll;\n    float marks;\n};",
+                options: [
+                  "A. struct Student s = {1, 85.5};",
+                  "B. Student s = (1, 85.5);",
+                  "C. struct s Student = {1, 85.5};",
+                  "D. Student = {1, 85.5};"
+                ],
+                correctIndex: 0
+              },
+              {
+                id: 178,
+                prompt: "178.A student record stores marks for 5 subjects. Which structure design is most appropriate?",
+                options: [
+                  "A. struct Student { int marks; }",
+                  "B. struct Student { int marks[5]; };",
+                  "C. union Student { int marks[5]; }",
+                  "D. struct Student { int marks*; };"
+                ],
+                correctIndex: 1
+              },
+              {
+                id: 179,
+                prompt: "179.Identify the statement that adds new student records to an existing file without deleting the previous records.",
+                options: [
+                  "A. fopen(\"student.txt\", \"r\")",
+                  "B. fopen(\"student.txt\", \"w\")",
+                  "C. fopen(\"student.txt\", \"a\")",
+                  "D. fopen(\"student.txt\", \"r+\")"
+                ],
+                correctIndex: 2
+              },
+              {
+                id: 180,
+                prompt: "180.Find the statement that writes a string to a file pointed to by fp.",
+                options: [
+                  "A. fputs(\"Hello\", fp);",
+                  "B. fgets(\"Hello\", fp);",
+                  "C. fprintf(fp);",
+                  "D. fwrite(fp, \"Hello\");"
+                ],
+                correctIndex: 0
+              }
+            ]
+          }
+        ];
+
+        const STORAGE_KEY = "c_mcq_quiz_answers_v1";
+        let activeModuleId = MODULES[0].id;
+        let selectedAnswers = loadAnswers();
+
+        const moduleTabsEl = document.getElementById("moduleTabs");
+        const questionsContainerEl = document.getElementById("questionsContainer");
+        const moduleHeadingEl = document.getElementById("moduleHeading");
+        const moduleQuestionCountEl = document.getElementById("moduleQuestionCount");
+        const overallProgressTextEl = document.getElementById("overallProgressText");
+        const moduleProgressTextEl = document.getElementById("moduleProgressText");
+        const scorePanelEl = document.getElementById("scorePanel");
+        const scoreOverallTextEl = document.getElementById("scoreOverallText");
+        const scoreGridEl = document.getElementById("scoreGrid");
+        const topShowScoreBtn = document.getElementById("topShowScoreBtn");
+        const bottomShowScoreBtn = document.getElementById("bottomShowScoreBtn");
+        const resetModuleBtn = document.getElementById("resetModuleBtn");
+        const resetAllBtn = document.getElementById("resetAllBtn");
+
+        function loadAnswers() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : {};
+          } catch {
+            return {};
+          }
         }
 
-        function check(el, a) {
-            let qBox = el.closest('.q');
-            let labs = [...qBox.querySelectorAll('label')];
-            labs.forEach(l => {
-                let optionText = l.textContent.trim().toLowerCase();
-                let optionLetter = optionText.charAt(0);
-                
-                // Clear previous highlights
-                l.classList.remove('correct', 'wrong');
+        function saveAnswers() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedAnswers));
+          } catch {
+            // Ignore storage unavailability
+          }
+        }
 
-                // Highlight correct answer in green
-                if (optionLetter === a) {
-                    l.classList.add('correct');
-                }
-                
-                // If user clicked this label and it's wrong, highlight it red
-                if (l.contains(el) && optionLetter !== a) {
-                    l.classList.add('wrong');
-                }
+        function getModuleStats(mod) {
+          let answered = 0;
+          let correct = 0;
+          for (const q of mod.questions) {
+            if (Object.prototype.hasOwnProperty.call(selectedAnswers, q.id)) {
+              answered += 1;
+              if (selectedAnswers[q.id] === q.correctIndex) {
+                correct += 1;
+              }
+            }
+          }
+          return { answered, correct, total: mod.questions.length };
+        }
+
+        function getOverallStats() {
+          let answered = 0;
+          let correct = 0;
+          let total = 0;
+          for (const mod of MODULES) {
+            const st = getModuleStats(mod);
+            answered += st.answered;
+            correct += st.correct;
+            total += st.total;
+          }
+          return { answered, correct, total };
+        }
+
+        function createCheckIcon() {
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("width", "16");
+          svg.setAttribute("height", "16");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2.5");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", "M20 6 9 17l-5-5");
+          svg.appendChild(path);
+          return svg;
+        }
+
+        function createCrossIcon() {
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("width", "16");
+          svg.setAttribute("height", "16");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2.5");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+          const p1 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p1.setAttribute("d", "M18 6 6 18");
+          const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p2.setAttribute("d", "m6 6 12 12");
+          svg.appendChild(p1);
+          svg.appendChild(p2);
+          return svg;
+        }
+
+        function renderTabs() {
+          moduleTabsEl.textContent = "";
+          for (const mod of MODULES) {
+            const st = getModuleStats(mod);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tab-btn";
+            btn.setAttribute("role", "tab");
+            btn.setAttribute("aria-selected", mod.id === activeModuleId ? "true" : "false");
+
+            const labelSpan = document.createElement("span");
+            labelSpan.textContent = mod.tabLabel;
+
+            const countSpan = document.createElement("span");
+            countSpan.className = "tab-count";
+            countSpan.textContent = st.answered + "/" + st.total;
+
+            btn.appendChild(labelSpan);
+            btn.appendChild(countSpan);
+
+            btn.addEventListener("click", function () {
+              if (activeModuleId !== mod.id) {
+                activeModuleId = mod.id;
+                renderAll();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
             });
-        }
-    </script>
-</body>
 
+            moduleTabsEl.appendChild(btn);
+          }
+        }
+
+        function renderStats() {
+          const activeMod = MODULES.find(function (m) {
+            return m.id === activeModuleId;
+          });
+          const modStats = getModuleStats(activeMod);
+          const allStats = getOverallStats();
+
+          overallProgressTextEl.textContent =
+            allStats.answered +
+            " / " +
+            allStats.total +
+            " Answered · Score " +
+            allStats.correct;
+
+          moduleProgressTextEl.innerHTML = "";
+          const prefix = document.createTextNode(activeMod.tabLabel + " · ");
+          const ansStrong = document.createElement("strong");
+          ansStrong.textContent = modStats.answered + " / " + modStats.total;
+          const mid = document.createTextNode(" answered · Score ");
+          const scoreStrong = document.createElement("strong");
+          scoreStrong.textContent = String(modStats.correct);
+
+          moduleProgressTextEl.appendChild(prefix);
+          moduleProgressTextEl.appendChild(ansStrong);
+          moduleProgressTextEl.appendChild(mid);
+          moduleProgressTextEl.appendChild(scoreStrong);
+        }
+
+        function updateScorePanel() {
+          const allStats = getOverallStats();
+          const pct = allStats.total > 0 ? Math.round((allStats.correct / allStats.total) * 100) : 0;
+          scoreOverallTextEl.textContent =
+            allStats.correct + " / " + allStats.total + " (" + pct + "%)";
+
+          scoreGridEl.textContent = "";
+          for (const mod of MODULES) {
+            const st = getModuleStats(mod);
+            const cell = document.createElement("div");
+            cell.className = "score-cell";
+
+            const label = document.createElement("div");
+            label.className = "score-cell-label";
+            label.textContent = mod.tabLabel;
+
+            const val = document.createElement("div");
+            val.className = "score-cell-value";
+            val.textContent = st.correct + " / " + st.total + " (" + st.answered + " done)";
+
+            cell.appendChild(label);
+            cell.appendChild(val);
+            scoreGridEl.appendChild(cell);
+          }
+        }
+
+        function buildQuestionCard(q) {
+          const card = document.createElement("article");
+          card.className = "question-card";
+          card.setAttribute("data-question-id", String(q.id));
+
+          const promptEl = document.createElement("p");
+          promptEl.className = "question-prompt";
+          promptEl.textContent = q.prompt;
+          card.appendChild(promptEl);
+
+          if (q.code) {
+            const preEl = document.createElement("pre");
+            preEl.className = "question-code";
+            const codeEl = document.createElement("code");
+            codeEl.textContent = q.code;
+            preEl.appendChild(codeEl);
+            card.appendChild(preEl);
+          }
+
+          const hasAnswered = Object.prototype.hasOwnProperty.call(selectedAnswers, q.id);
+          const chosenIndex = hasAnswered ? selectedAnswers[q.id] : null;
+          const isCorrectChoice = hasAnswered && chosenIndex === q.correctIndex;
+
+          const optionsGroup = document.createElement("div");
+          optionsGroup.className = "options-group";
+          optionsGroup.setAttribute("role", "group");
+          optionsGroup.setAttribute("aria-label", "Options for question " + q.id);
+
+          q.options.forEach(function (optText, idx) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+
+            if (hasAnswered) {
+              btn.disabled = true;
+              if (idx === q.correctIndex) {
+                btn.classList.add("is-correct");
+              } else if (idx === chosenIndex) {
+                btn.classList.add("is-wrong");
+              } else {
+                btn.classList.add("is-dimmed");
+              }
+            }
+
+            const spanText = document.createElement("span");
+            spanText.className = "option-text";
+            spanText.textContent = optText;
+            btn.appendChild(spanText);
+
+            if (hasAnswered && idx === q.correctIndex) {
+              const status = document.createElement("span");
+              status.className = "option-status";
+              status.appendChild(createCheckIcon());
+              const lbl = document.createElement("span");
+              lbl.textContent = idx === chosenIndex ? "Correct" : "Correct Answer";
+              status.appendChild(lbl);
+              btn.appendChild(status);
+            } else if (hasAnswered && idx === chosenIndex && idx !== q.correctIndex) {
+              const status = document.createElement("span");
+              status.className = "option-status";
+              status.appendChild(createCrossIcon());
+              const lbl = document.createElement("span");
+              lbl.textContent = "Wrong";
+              status.appendChild(lbl);
+              btn.appendChild(status);
+            }
+
+            btn.addEventListener("click", function () {
+              if (!Object.prototype.hasOwnProperty.call(selectedAnswers, q.id)) {
+                selectedAnswers[q.id] = idx;
+                saveAnswers();
+                const updatedCard = buildQuestionCard(q);
+                card.replaceWith(updatedCard);
+                renderTabs();
+                renderStats();
+                if (!scorePanelEl.hidden) {
+                  updateScorePanel();
+                }
+              }
+            });
+
+            optionsGroup.appendChild(btn);
+          });
+
+          card.appendChild(optionsGroup);
+
+          if (hasAnswered) {
+            const banner = document.createElement("div");
+            banner.className = "feedback-banner " + (isCorrectChoice ? "correct" : "wrong");
+
+            if (isCorrectChoice) {
+              banner.appendChild(createCheckIcon());
+              const msg = document.createElement("span");
+              msg.textContent = "Correct! ";
+              const ansText = document.createElement("strong");
+              ansText.textContent = q.options[q.correctIndex];
+              msg.appendChild(ansText);
+              banner.appendChild(msg);
+            } else {
+              banner.appendChild(createCrossIcon());
+              const msg = document.createElement("span");
+              msg.textContent = "Wrong. Correct Answer: ";
+              const ansText = document.createElement("strong");
+              ansText.textContent = q.options[q.correctIndex];
+              msg.appendChild(ansText);
+              banner.appendChild(msg);
+            }
+
+            card.appendChild(banner);
+          }
+
+          return card;
+        }
+
+        function renderQuestions() {
+          const activeMod = MODULES.find(function (m) {
+            return m.id === activeModuleId;
+          });
+          moduleHeadingEl.textContent = activeMod.heading;
+          moduleQuestionCountEl.textContent = activeMod.questions.length + " Questions";
+
+          questionsContainerEl.textContent = "";
+
+          for (const q of activeMod.questions) {
+            questionsContainerEl.appendChild(buildQuestionCard(q));
+          }
+        }
+
+        function renderAll() {
+          renderTabs();
+          renderStats();
+          renderQuestions();
+          if (!scorePanelEl.hidden) {
+            updateScorePanel();
+          }
+        }
+
+        function showScore() {
+          scorePanelEl.hidden = false;
+          updateScorePanel();
+          scorePanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        topShowScoreBtn.addEventListener("click", showScore);
+        bottomShowScoreBtn.addEventListener("click", showScore);
+
+        resetModuleBtn.addEventListener("click", function () {
+          const activeMod = MODULES.find(function (m) {
+            return m.id === activeModuleId;
+          });
+          for (const q of activeMod.questions) {
+            delete selectedAnswers[q.id];
+          }
+          saveAnswers();
+          renderAll();
+        });
+
+        resetAllBtn.addEventListener("click", function () {
+          selectedAnswers = {};
+          saveAnswers();
+          renderAll();
+        });
+
+        renderAll();
+      })();
+    </script>
+  </body>
 </html>
