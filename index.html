@@ -1,2123 +1,551 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Problem-Solving Using C (26BCA11) – Interactive MCQ Quiz</title>
-    <meta
-      name="description"
-      content="Interactive module-wise MCQ quiz extracted verbatim from the Srinivas University Problem-Solving Using C (26BCA11) question bank, featuring instant answer feedback and mobile support."
-    />
-    <meta property="og:title" content="Problem-Solving Using C (26BCA11) – Interactive MCQ Quiz" />
-    <meta
-      property="og:description"
-      content="Interactive module-wise MCQ quiz extracted verbatim from the Srinivas University Problem-Solving Using C (26BCA11) question bank, featuring instant answer feedback and mobile support."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg-canvas: #0b0e14;
-        --bg-surface: #131822;
-        --bg-elevated: #1a2130;
-        --bg-hover: #212a3b;
-        --border-hairline: #263042;
-        --border-strong: #37455f;
-        --text-primary: #f1f5f9;
-        --text-secondary: #9aa7bd;
-        --text-muted: #707e96;
-        --accent-blue: #2563eb;
-        --accent-blue-hover: #1d4ed8;
-        --correct-bg: rgba(16, 185, 129, 0.14);
-        --correct-border: #10b981;
-        --correct-text: #6ee7b7;
-        --wrong-bg: rgba(239, 68, 68, 0.14);
-        --wrong-border: #ef4444;
-        --wrong-text: #fca5a5;
-        --radius-card: 12px;
-        --radius-control: 8px;
-        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Modules – Interactive Quiz</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e1014;
+      --surface: #15181f;
+      --surface-alt: #101318;
+      --surface-hover: #1a1f28;
+      --border: #262a34;
+      --border-hover: #3c4353;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #1d6ef5;
+      --accent-hover: #155bd1;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: #10b981;
+      --green-text: #6ee7b7;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: #ef4444;
+      --red-text: #fca5a5;
+    }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
+    * {
+      box-sizing: border-box;
+    }
 
-      html {
-        scroll-behavior: smooth;
-        -webkit-text-size-adjust: 100%;
-      }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
 
-      body {
-        margin: 0;
-        background-color: var(--bg-canvas);
-        color: var(--text-primary);
-        font-family: var(--font-sans);
-        font-size: 16px;
-        line-height: 1.55;
-        letter-spacing: 0.005em;
-        min-height: 100vh;
-      }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
 
-      .page-shell {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 20px 16px 64px;
+    @media (min-width: 640px) {
+      .container {
+        padding: 32px 24px 72px;
       }
+    }
 
-      @media (min-width: 768px) {
-        .page-shell {
-          padding: 32px 24px 80px;
-        }
-      }
+    .header {
+      margin-bottom: 20px;
+    }
 
-      /* Top Header */
-      .topbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px 32px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--border-hairline);
-      }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3.2vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
 
-      .brand-title {
-        margin: 0;
-        font-size: clamp(1.25rem, 2.5vw, 1.625rem);
-        font-weight: 700;
-        line-height: 1.25;
-        letter-spacing: -0.015em;
-        color: var(--text-primary);
-        text-wrap: balance;
-      }
+    .subtitle {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
 
-      .topbar-meta {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 0.875rem;
-        color: var(--text-secondary);
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-      }
+    .course-meta {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: #64748b;
+    }
 
-      .topbar-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-      }
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(14, 16, 20, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 0 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
 
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        min-height: 44px;
-        padding: 10px 18px;
-        border-radius: var(--radius-control);
-        font-family: inherit;
-        font-size: 0.875rem;
-        font-weight: 600;
-        line-height: 1;
-        cursor: pointer;
-        white-space: nowrap;
-        flex-shrink: 0;
-        border: 1px solid transparent;
-        transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-          border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-          color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-          transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+    }
 
-      .btn:focus-visible,
-      .tab-btn:focus-visible,
-      .option-btn:focus-visible {
-        outline: 2px solid #60a5fa;
-        outline-offset: 2px;
-      }
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
 
-      .btn-primary {
-        background-color: var(--accent-blue);
-        color: #ffffff;
-      }
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: #cbd5e1;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
 
-      .btn-primary:hover {
-        background-color: var(--accent-blue-hover);
-      }
+    .tab-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: #ffffff;
+    }
 
-      .btn-secondary {
-        background-color: var(--bg-elevated);
-        border-color: var(--border-hairline);
-        color: var(--text-primary);
-      }
+    .tab-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
 
-      .btn-secondary:hover {
-        background-color: var(--bg-hover);
-        border-color: var(--border-strong);
-      }
+    .module-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
 
-      .intro-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 8px 24px;
-        margin-top: 16px;
-        margin-bottom: 18px;
-      }
+    .module-heading {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
 
-      .subtitle {
-        margin: 0;
-        font-size: 0.9375rem;
-        color: var(--text-secondary);
-      }
+    .module-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
 
-      .live-stats {
-        font-size: 0.875rem;
-        color: var(--text-secondary);
-        font-variant-numeric: tabular-nums;
-      }
+    .reset-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
 
-      .live-stats strong {
-        color: var(--text-primary);
-        font-weight: 600;
-      }
+    .reset-link:hover {
+      background-color: var(--surface-hover);
+      color: #ffffff;
+    }
 
-      /* Module Tabs */
-      .tabs-nav {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        background-color: rgba(11, 14, 20, 0.92);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        margin: 0 -16px 24px;
-        padding: 10px 16px;
-        border-bottom: 1px solid var(--border-hairline);
-      }
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
-      @media (min-width: 768px) {
-        .tabs-nav {
-          margin: 0 0 28px;
-          padding: 12px 0;
-          background-color: rgba(11, 14, 20, 0.95);
-        }
-      }
+    .question-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
 
-      .tabs-list {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-
-      .tabs-list::-webkit-scrollbar {
-        display: none;
-      }
-
-      .tab-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        min-height: 44px;
-        padding: 10px 16px;
-        border-radius: var(--radius-control);
-        border: 1px solid var(--border-hairline);
-        background-color: var(--bg-elevated);
-        color: var(--text-secondary);
-        font-family: inherit;
-        font-size: 0.875rem;
-        font-weight: 600;
-        cursor: pointer;
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-          border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-          color 150ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .tab-btn:hover {
-        background-color: var(--bg-hover);
-        color: var(--text-primary);
-      }
-
-      .tab-btn[aria-selected="true"] {
-        background-color: var(--accent-blue);
-        border-color: var(--accent-blue);
-        color: #ffffff;
-      }
-
-      .tab-count {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        font-weight: 500;
-        opacity: 0.85;
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* Module Heading */
-      .module-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 8px 16px;
-        margin-bottom: 18px;
-      }
-
-      .module-title {
-        margin: 0;
-        font-size: 1.125rem;
-        font-weight: 700;
-        color: var(--text-primary);
-      }
-
-      .module-meta {
-        font-size: 0.875rem;
-        color: var(--text-secondary);
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* Question List */
-      .questions-list {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-      }
-
+    @media (min-width: 640px) {
       .question-card {
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-card);
-        padding: 18px 16px;
+        padding: 22px;
       }
+    }
 
-      @media (min-width: 768px) {
-        .question-card {
-          padding: 22px 24px;
-        }
-      }
+    .question-text {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
 
-      .question-prompt {
-        margin: 0;
-        font-size: 1.03125rem;
-        font-weight: 600;
-        line-height: 1.5;
-        color: var(--text-primary);
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-      .question-code {
-        margin: 12px 0 0;
-        padding: 12px 14px;
-        background-color: #0b0e14;
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-control);
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        line-height: 1.55;
-        color: #e2e8f0;
-        white-space: pre-wrap;
-        word-break: break-word;
-        overflow-x: auto;
-      }
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: #e2e8f0;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
 
-      .options-group {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-top: 16px;
-      }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: #ffffff;
+    }
 
-      .option-btn {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        width: 100%;
-        min-height: 46px;
-        padding: 12px 14px;
-        text-align: left;
-        background-color: var(--bg-elevated);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-control);
-        color: var(--text-primary);
-        font-family: inherit;
-        font-size: 0.9375rem;
-        font-weight: 500;
-        line-height: 1.45;
-        cursor: pointer;
-        transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
-          border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
-          color 140ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
+    .option-btn:disabled {
+      cursor: default;
+    }
 
-      .option-btn:hover:not(:disabled) {
-        background-color: var(--bg-hover);
-        border-color: var(--border-strong);
-      }
+    .option-btn.correct {
+      background-color: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
 
-      .option-btn:disabled {
-        cursor: default;
-      }
+    .option-btn.wrong {
+      background-color: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
 
-      .option-text {
-        white-space: pre-wrap;
-        word-break: break-word;
-        flex: 1;
-      }
+    .option-status {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
 
-      .option-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.8125rem;
-        font-weight: 600;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
+    .answer-feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green-text);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
 
-      .option-btn.is-correct {
-        background-color: var(--correct-bg);
-        border-color: var(--correct-border);
-        color: #ecfdf5;
-      }
+    .footer-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
 
-      .option-btn.is-correct .option-status {
-        color: var(--correct-text);
-      }
+    .primary-btn {
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
 
-      .option-btn.is-wrong {
-        background-color: var(--wrong-bg);
-        border-color: var(--wrong-border);
-        color: #fef2f2;
-      }
+    .primary-btn:hover {
+      background-color: var(--accent-hover);
+    }
 
-      .option-btn.is-wrong .option-status {
-        color: var(--wrong-text);
-      }
+    .secondary-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: #e2e8f0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
 
-      .option-btn.is-dimmed {
-        opacity: 0.65;
-      }
+    .secondary-btn:hover {
+      background-color: var(--surface-hover);
+    }
 
-      .feedback-banner {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        margin-top: 12px;
-        padding: 10px 14px;
-        border-radius: var(--radius-control);
-        font-size: 0.875rem;
-        line-height: 1.45;
-        border: 1px solid transparent;
-      }
+    .score-panel {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
 
-      .feedback-banner.correct {
-        background-color: var(--correct-bg);
-        border-color: rgba(16, 185, 129, 0.4);
-        color: var(--correct-text);
-      }
+    .score-title {
+      margin: 0 0 6px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
 
-      .feedback-banner.wrong {
-        background-color: var(--wrong-bg);
-        border-color: rgba(239, 68, 68, 0.4);
-        color: var(--wrong-text);
-      }
+    .score-detail {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
 
-      .feedback-banner strong {
-        color: var(--text-primary);
-      }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>All Modules – Interactive Quiz</h1>
+      <p class="subtitle">Click a module tab, select answers, get instant feedback, then show your score.</p>
+      <p class="course-meta">Virtual Reality Systems with Microsoft Azure Integration · 5 Modules · 100 Questions</p>
+    </header>
 
-      /* Footer Action & Score Panel */
-      .module-footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-top: 28px;
-        padding-top: 20px;
-        border-top: 1px solid var(--border-hairline);
-      }
-
-      .score-panel {
-        margin-top: 24px;
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-card);
-        padding: 20px 18px;
-      }
-
-      @media (min-width: 768px) {
-        .score-panel {
-          padding: 24px;
-        }
-      }
-
-      .score-panel-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 8px 16px;
-        margin-bottom: 16px;
-      }
-
-      .score-panel-title {
-        margin: 0;
-        font-size: 1.125rem;
-        font-weight: 700;
-      }
-
-      .score-overall {
-        font-family: var(--font-mono);
-        font-size: 0.9375rem;
-        color: var(--correct-text);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .score-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      @media (min-width: 640px) {
-        .score-grid {
-          grid-template-columns: repeat(5, 1fr);
-        }
-      }
-
-      .score-cell {
-        background-color: var(--bg-elevated);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-control);
-        padding: 12px;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .score-cell-label {
-        font-size: 0.8125rem;
-        color: var(--text-secondary);
-        margin-bottom: 4px;
-      }
-
-      .score-cell-value {
-        font-family: var(--font-mono);
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--text-primary);
-      }
-
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        .btn,
-        .tab-btn,
-        .option-btn {
-          transition: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="page-shell">
-      <header class="topbar">
-        <h1 class="brand-title">Problem-Solving Using C (26BCA11)</h1>
-        <div class="topbar-meta" id="overallProgressText">0 / 100 Answered · Score 0</div>
-        <div class="topbar-actions">
-          <button type="button" class="btn btn-primary" id="topShowScoreBtn">Show Score</button>
-        </div>
-      </header>
-
-      <div class="intro-row">
-        <p class="subtitle">
-          Click a module tab, select answers, get instant feedback, then show your score.
-        </p>
-        <div class="live-stats" id="moduleProgressText">
-          Module 1 · <strong>0 / 20</strong> answered · Score <strong>0</strong>
-        </div>
-      </div>
-
-      <nav class="tabs-nav" aria-label="Quiz modules">
-        <div class="tabs-list" role="tablist" id="moduleTabs"></div>
-      </nav>
-
-      <main id="quizMain">
-        <div class="module-header">
-          <h2 class="module-title" id="moduleHeading">MODULE-1 — OBJECTIVE TYPE OF QUESTIONS (MCQ)</h2>
-          <span class="module-meta" id="moduleQuestionCount">20 Questions</span>
-        </div>
-
-        <div class="questions-list" id="questionsContainer" role="tabpanel"></div>
-
-        <div class="module-footer">
-          <button type="button" class="btn btn-secondary" id="resetModuleBtn">Reset Module</button>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button type="button" class="btn btn-secondary" id="resetAllBtn">Reset All Modules</button>
-            <button type="button" class="btn btn-primary" id="bottomShowScoreBtn">Show Score</button>
-          </div>
-        </div>
-
-        <section class="score-panel" id="scorePanel" hidden aria-live="polite">
-          <div class="score-panel-head">
-            <h3 class="score-panel-title">Quiz Score Summary</h3>
-            <span class="score-overall" id="scoreOverallText">0 / 100 (0%)</span>
-          </div>
-          <div class="score-grid" id="scoreGrid"></div>
-        </section>
-      </main>
+    <div class="tabs-bar">
+      <div id="tabs" class="tabs-scroll" role="tablist" aria-label="Quiz Modules"></div>
     </div>
 
-    <script>
-      (function () {
-        "use strict";
+    <div class="module-bar">
+      <div id="module-heading" class="module-heading"></div>
+      <div class="module-stats">
+        <span id="module-progress"></span>
+        <button id="reset-top-btn" type="button" class="reset-link">Reset Module</button>
+      </div>
+    </div>
 
-        const MODULES = [
-          {
-            id: "module-1",
-            tabLabel: "Module 1",
-            heading: "MODULE-1 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
-            questions: [
-              {
-                id: 1,
-                prompt:
-                  "1.Which of the following terms describes a step-by-step representation of a solution to a given problem?",
-                options: [
-                  "A. Algorithm",
-                  "B. Flowchart",
-                  "C. Pseudocode",
-                  "D. Instructions"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 2,
-                prompt: "2. What is the essential function that every C program must contain?",
-                options: [
-                  "A. main()",
-                  "B. User defined",
-                  "C. Built in",
-                  "D. #include"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 3,
-                prompt: "3. Which symbol is used to represent a decision in a flowchart?",
-                options: [
-                  "A. Circle",
-                  "B. Diamond",
-                  "C. Oval",
-                  "D. Rectangle"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 4,
-                prompt: "4. Which keyword is used to define a single character as a character data type?",
-                options: [
-                  "A. float",
-                  "B. int",
-                  "C. double",
-                  "D. char"
-                ],
-                correctIndex: 3
-              },
-              {
-                id: 5,
-                prompt: "5. Which is the integer constant among the options below?",
-                options: [
-                  "A. 3.145",
-                  "B. 34",
-                  "C. \"125\"",
-                  "D. None of the above"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 6,
-                prompt: "6.What are the sizes of float, double, and long double in bytes on most systems?",
-                options: [
-                  "A. 4 bytes , 8 bytes , 10 bytes",
-                  "B. 8 bytes, 10 bytes, 4 bytes",
-                  "C.10 bytes, 4 bytes, 16 bytes",
-                  "D. 2 bytes, 4 bytes, 8 bytes"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 7,
-                prompt: "7. Which character is used to begin a preprocessor directive in C?",
-                options: [
-                  "A. $",
-                  "B. #",
-                  "C. @",
-                  "D. &"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 8,
-                prompt: "8. Who developed the C programming language?",
-                options: [
-                  "A. Ken Thompson",
-                  "B. Martin Richards",
-                  "C. Dennis Ritchie",
-                  "D. Bjarne Stroustrup"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 9,
-                prompt: "9. What does a variable declaration tell the compiler?",
-                options: [
-                  "A. The color of the variable",
-                  "B. The variable name and the type of data it will hold",
-                  "C. The output of the program",
-                  "D. The number of statements in the program"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 10,
-                prompt: "10. Which of the following is a valid single character constant in C?",
-                options: [
-                  "A. 'A'",
-                  "B. \"A\"",
-                  "C. A",
-                  "D. 'AB'"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 11,
-                prompt: "11. How would you define a symbolic constant MAX with the value 100 in a C program?",
-                options: [
-                  "A. # define MAX = 100;",
-                  "B. #define MAX 100",
-                  "C. #define MAX = 100;",
-                  "D. define MAX = 100;"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 12,
-                prompt: "12.Complete the following C code to find the sum of two given variables.",
-                code: "int n = 10, m = 20;\nint sum;\nsum = _______;",
-                options: [
-                  "A. n - m",
-                  "B. n * m",
-                  "C. n / m",
-                  "D. n + m"
-                ],
-                correctIndex: 3
-              },
-              {
-                id: 13,
-                prompt: "13. How would you calculate the area of a circle in the following C program?",
-                code: "#define PI 3.14\nint main()\n{\n    float radius = 5, area;\n    area = _______;\n    printf(\"Area = %.2f\", area);\n}",
-                options: [
-                  "A. PI + radius + radius",
-                  "B. PI * radius * radius",
-                  "C. radius * radius",
-                  "D. PI / radius * radius"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 14,
-                prompt: "14. Identify the output of the following C code.",
-                code: "#define X 10\nint a = X + 5;\nprintf(\"%d\", a);",
-                options: [
-                  "A. 5",
-                  "B. 10",
-                  "C. 15",
-                  "D. X"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 15,
-                prompt: "15. How would you check whether the given string is a palindrome?",
-                code: "char str[] = \"madam\";",
-                options: [
-                  "A. Compare str with its reverse",
-                  "B. Sort the characters in str",
-                  "C. Count the characters in str",
-                  "D. Convert str into numbers"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 16,
-                prompt: "16. How would you write the following C statement to correctly store the student's grade?",
-                code: "char grade = \"A\";",
-                options: [
-                  "A. char grade = 'A';",
-                  "B. char grade = A;",
-                  "C. int grade = \"A\";",
-                  "D. char grade = (A);"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 17,
-                prompt: "17. How would you correct the error in this program?",
-                code: "#include <stdio.h>\nint main()\n{\n    printf(\"Welcome\");\n}\nreturn 0;",
-                options: [
-                  "A. Move return 0; inside main()",
-                  "B. Remove printf()",
-                  "C. Move #include inside main()",
-                  "D. Add another main()"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 18,
-                prompt: "18. How would you declare an integer variable x and assign the value 10 at the same time?",
-                options: [
-                  "A. int x = 10;",
-                  "B. x int = 10;",
-                  "C. int x;",
-                  "D. int = x 10;"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 19,
-                prompt: "19. What is the output of the following C program?",
-                code: "main()\n{\nint a = 10, b = 5, c;\nc = a + b;\nprintf(\"%d\", c);\n}",
-                options: [
-                  "A. 12",
-                  "B. 15",
-                  "C. 20",
-                  "D. 30"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 20,
-                prompt: "20. How would you correct the error in the following program?",
-                code: "int a = 10, b = 5;\nprintf(\"%d\", a + b)",
-                options: [
-                  "A. Add ; after printf()",
-                  "B. Add : after printf()",
-                  "C. Replace + with =",
-                  "D. Replace %d with %f"
-                ],
-                correctIndex: 0
-              }
-            ]
-          },
-          {
-            id: "module-2",
-            tabLabel: "Module 2",
-            heading: "MODULE-2 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
-            questions: [
-              {
-                id: 41,
-                prompt: "41. Which unary operator in C that increases the value of a variable by 1?",
-                options: [
-                  "A. --",
-                  "B. ++",
-                  "C. –",
-                  "D. +"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 42,
-                prompt: "42. Which operators in C are used for comparison and return a Boolean result?",
-                options: [
-                  "A. Arithmetic Operators",
-                  "B. Logical Operators",
-                  "C. Conditional Operator",
-                  "D. Relational Operators"
-                ],
-                correctIndex: 3
-              },
-              {
-                id: 43,
-                prompt: "43. Which of the following functions is used in C to display formatted output on the screen?",
-                options: [
-                  "A. prints()",
-                  "B. put()",
-                  "C. printf()",
-                  "D. scanf()"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 44,
-                prompt: "44. What is the purpose of the scanf() function?",
-                options: [
-                  "A. To display output on the screen",
-                  "B. To read input values from the user",
-                  "C. To perform mathematical calculations",
-                  "D. To make decisions in a program"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 45,
-                prompt: "45.What is type conversion in C?",
-                options: [
-                  "A. Changing variables into constants",
-                  "B. Converting a value from one data type to another",
-                  "C. Replacing operators with functions",
-                  "D. Declaring variables with multiple types"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 46,
-                prompt: "46.Which statement is used to test multiple conditions one after another?",
-                options: [
-                  "A. Simple if",
-                  "B. else-if ladder",
-                  "C. goto",
-                  "D. break"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 47,
-                prompt: "47.Which of the following is a logical AND operator in C?",
-                options: [
-                  "A. &",
-                  "B. &&",
-                  "C. ||",
-                  "D. !"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 48,
-                prompt: "48. Which of the following is the conditional operator in C?",
-                options: [
-                  "A. ::",
-                  "B. ??",
-                  "C. ?:",
-                  "D. &&"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 49,
-                prompt: "49. Which type of conversion is performed automatically by the compiler?",
-                options: [
-                  "A. Explicit conversion",
-                  "B. Implicit conversion",
-                  "C. Manual conversion",
-                  "D. Symbolic conversion"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 50,
-                prompt: "50. Which function is used to read a single character from the keyboard in C?",
-                options: [
-                  "A. getchar()",
-                  "B. gets()",
-                  "C. scanf()",
-                  "D. puts()"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 51,
-                prompt: "51. Which of the following C statements is used to declare a variable for storing a student's age?",
-                options: [
-                  "A. int student_age;",
-                  "B. int student-age;",
-                  "C. int 2student_age;",
-                  "D. int student age;"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 52,
-                prompt: "52. Why are = and == used differently in C?",
-                options: [
-                  "A. = compares values and == assigns values",
-                  "B. = assigns a value and == compares values",
-                  "C. Both are used only for assignment",
-                  "D. Both are used only for comparison"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 53,
-                prompt: "53. What is the purpose of the goto statement in C?",
-                options: [
-                  "A. To transfer control to a labelled statement",
-                  "B. To compare two values",
-                  "C. To perform multiplication",
-                  "D. To declare a constant"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 54,
-                prompt: "54. When does the logical AND operator (&&) produce a true result?",
-                options: [
-                  "A. When both conditions are true",
-                  "B. When either condition is true",
-                  "C. When both conditions are false",
-                  "D. When one condition is false"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 55,
-                prompt: "55. Why is %d used in printf() when displaying an integer?",
-                options: [
-                  "A. It indicates that the value is a character",
-                  "B. It indicates that the value is an integer",
-                  "C. It indicates that the value is a string",
-                  "D. It indicates that the value is a floating-point number"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 56,
-                prompt: "56. What is the main purpose of the switch statement in C?",
-                options: [
-                  "A. To select one block from multiple choices",
-                  "B. To perform repeated calculations",
-                  "C. To declare variables",
-                  "D. To read a character"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 57,
-                prompt: "57. How does an if-else statement differ from a simple if statement?",
-                options: [
-                  "A. It provides two alternative paths based on a condition",
-                  "B. It can only perform arithmetic operations",
-                  "C. It is used only for loops",
-                  "D. It cannot evaluate conditions"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 58,
-                prompt: "58. How does the % operator help when working with integers?",
-                options: [
-                  "A. It finds the quotient",
-                  "B. It finds the remainder",
-                  "C. It finds the product",
-                  "D. It finds the average"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 59,
-                prompt: "59. What is the main purpose of a simple if statement in C?",
-                options: [
-                  "A. To execute a statement when a condition is true",
-                  "B. To execute two statements repeatedly",
-                  "C. To declare a variable",
-                  "D. To perform arithmetic operations"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 60,
-                prompt: "60. What does the statement x += y + 1; represent in C?",
-                options: [
-                  "A. x = x + y + 1;",
-                  "B. x = y + 1;",
-                  "C. x = x + y;",
-                  "D. x = x + 1;"
-                ],
-                correctIndex: 0
-              }
-            ]
-          },
-          {
-            id: "module-3",
-            tabLabel: "Module 3",
-            heading: "MODULE-3 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
-            questions: [
-              {
-                id: 81,
-                prompt: "81. Identify the type of loop that tests the condition after executing the statements within the loop.",
-                options: [
-                  "A. while",
-                  "B. do-while",
-                  "C. for Loop",
-                  "D. if-else-if"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 82,
-                prompt: "82. What is the main idea of a while statement in C?",
-                options: [
-                  "A. It executes a block only once",
-                  "B. It repeats a block as long as the given condition remains true",
-                  "C. It is used only to declare variables",
-                  "D. It automatically sorts data"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 83,
-                prompt: "83.How does a do-while loop differ from a while loop?",
-                options: [
-                  "A. do-while cannot contain a condition",
-                  "B. while always executes at least twice",
-                  "C. do-while executes its body at least once before checking the condition",
-                  "D. do-while is used only with arrays"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 84,
-                prompt: "84. What is meant by an infinite loop?",
-                options: [
-                  "A.A loop that executes only once",
-                  "C. A loop that always terminates immediately",
-                  "D. A loop that continues indefinitely unless interrupted",
-                  "E. A loop that executes in reverse order"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 85,
-                prompt: "85. Which type of array in C allows storing data in multiple dimensions?",
-                options: [
-                  "A. Multi-Data Array",
-                  "B. Multi-Size Array",
-                  "C. Multi-Dimensional Array",
-                  "D. Multi-Byte Array"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 86,
-                prompt: "86.What is the main idea behind using an iteration control structure?",
-                options: [
-                  "A. To repeat a group of statements",
-                  "B. To declare variables",
-                  "C. To define functions",
-                  "D. To perform input operations"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 87,
-                prompt: "87.What is the effect of using break inside a loop?",
-                options: [
-                  "A. The current iteration is repeated",
-                  "B. The loop is terminated immediately",
-                  "C. The condition becomes permanently true",
-                  "D. The program automatically enters another loop"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 88,
-                prompt: "88.What is the main idea of a jump statement in a loop?",
-                options: [
-                  "A. To declare variables",
-                  "B. To transfer control to another part of the program",
-                  "C. To allocate memory",
-                  "D. To define a function"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 89,
-                prompt: "89.What is the purpose of initializing an array?",
-                options: [
-                  "A. To give initial values to its elements",
-                  "B. To remove its index numbers",
-                  "C. To convert it into a string",
-                  "D. To terminate the program"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 90,
-                prompt: "90. What is the main idea of a two-dimensional array?",
-                options: [
-                  "A. It stores only one character",
-                  "B. It organizes elements using rows and columns",
-                  "C. It can store only one value",
-                  "D. It cannot be accessed using indexes"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 91,
-                prompt: "91.How would you declare an array to hold five student marks and print the third element in C?",
-                options: [
-                  "A. int marks(5); printf(\"%d\", marks(3));",
-                  "B. int marks[5]; printf(\"%d\", marks[2]);",
-                  "C. int marks{5}; printf(\"%d\", marks{3});",
-                  "D. int marks<5>; printf(\"%d\", marks<2>);"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 92,
-                prompt: "92.Find the dimension of the array declared as int arr[10][5].",
-                options: [
-                  "A. 1",
-                  "B. 2",
-                  "C. 5",
-                  "D. 10"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 93,
-                prompt: "93.A program must print numbers from 1 to 5. Which loop condition correctly controls the repetition?",
-                options: [
-                  "A. i > 5",
-                  "B. i <= 5",
-                  "C. i == 0",
-                  "D. i < 0"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 94,
-                prompt: "94. Consider: i = 1;\n           while(i <= 3)\n           { printf(\"%d \", i); i++; } What is the output?",
-                options: [
-                  "A. 1 2",
-                  "B. 1 2 3",
-                  "C. 0 1 2",
-                  "D. 1 2 3 4"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 95,
-                prompt: "95.How would you declare a string named ‘name’?",
-                options: [
-                  "A. string name;",
-                  "B. char name [20];",
-                  "C. int name [20];",
-                  "D. text name;"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 96,
-                prompt: "96. Consider: for(i=1; i<=5; i++). How many times will the loop execute?",
-                options: [
-                  "A. 4",
-                  "B. 5",
-                  "C. 7",
-                  "D. 10"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 97,
-                prompt: "97. Given the string \"HELLO\", which character is accessed by str[1]?",
-                options: [
-                  "A. H",
-                  "B. E",
-                  "C. L",
-                  "D. O"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 98,
-                prompt: "98. What would happen if the following code executes?",
-                code: "char s[] = \"ABC\"; s[0] = 'X';",
-                options: [
-                  "A. The string becomes \"XBC\"",
-                  "B. The string becomes \"AXC\"",
-                  "C. The string becomes \"ABX\"",
-                  "D. The string remains unchanged"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 99,
-                prompt: "99. A matrix is declared as int A[3][4]. How many elements can it store?",
-                options: [
-                  "A. 7",
-                  "B. 12",
-                  "C. 16",
-                  "D. 24"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 100,
-                prompt: "100. Marks of 5 students in 3 subjects are stored using rows for students. Which array is suitable?",
-                options: [
-                  "A. int marks[5][3]",
-                  "B. int marks[3]",
-                  "C. char marks[5]",
-                  "D. int marks[1][15]"
-                ],
-                correctIndex: 0
-              }
-            ]
-          },
-          {
-            id: "module-4",
-            tabLabel: "Module 4",
-            heading: "MODULE-4 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
-            questions: [
-              {
-                id: 121,
-                prompt: "121.What is the return type of the following function?",
-                code: "float average(int a, int b) {\nreturn (a+b)/2.0;\n    }",
-                options: [
-                  "A.int",
-                  "B. void",
-                  "C. float",
-                  "D. char"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 122,
-                prompt: "122.What would you do if you need a local variable in a C function to use automatic storage behavior?",
-                options: [
-                  "A. Declare it as static",
-                  "B. Declare it as auto",
-                  "C. Declare it as extern",
-                  "D. Declare it as register"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 123,
-                prompt: "123.What is the issue with the following C function?",
-                code: "int calculate()\n{\nint a = 10;\n}",
-                options: [
-                  "A. Returns 10",
-                  "B. Returns 0",
-                  "C. No return statement",
-                  "D. Returns 1"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 124,
-                prompt: "124.What approach would you use when a variable declared outside a function needs to be accessed inside that function?",
-                options: [
-                  "A. Use the extern storage class",
-                  "B. Use the auto storage class",
-                  "C. Use the register storage class",
-                  "D. Use the static storage class"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 125,
-                prompt: "125.A program needs a variable that is accessible only within display(). Where should it be declared?",
-                options: [
-                  "A. Outside all functions",
-                  "B. Inside display()",
-                  "C. Inside main() only",
-                  "D. In another source file"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 126,
-                prompt: "126.Which call correctly invokes the function?",
-                code: "int square(int n);",
-                options: [
-                  "A. square;",
-                  "B. square();",
-                  "C. square(5);",
-                  "D. call square(5);"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 127,
-                prompt: "127.Which function category is represented below?",
-                code: "int sum(int a, int b) {\n    return a+b;\n}",
-                options: [
-                  "A. function without arguments, without return value",
-                  "B. function with arguments, without return value",
-                  "C. function without arguments, with return value",
-                  "D. function with arguments, with return value"
-                ],
-                correctIndex: 3
-              },
-              {
-                id: 128,
-                prompt: "128.What would happen when the following divide() function is called?",
-                code: "int divide()\n{\n    int a = 20, b = 10;\n    return a / b;\n}",
-                options: [
-                  "A. It returns 2",
-                  "B. It returns 10",
-                  "C. It returns 20",
-                  "D. It produces a compilation error"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 129,
-                prompt: "129.What happens when the following display() function is called with the value 10?",
-                code: "void display(int n)\n{\n    printf(\"%d\", n);\n}",
-                options: [
-                  "A. It prints 10 and returns no value",
-                  "B. It returns 10 without displaying it",
-                  "C. It prints 0 and returns 10",
-                  "D. It produces a compilation error"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 130,
-                prompt: "130.What happens when the following square() function is called with the value 5?",
-                code: "int square(int n)\n{\n    return n * n;\n}",
-                options: [
-                  "A. It prints 25",
-                  "B. It returns 25",
-                  "C. It returns 5",
-                  "D. It produces an error"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 131,
-                prompt: "131.How would you declare the variable x in the following function to give it automatic storage behavior?",
-                code: "void func()\n{\n    int x = 5;\n}",
-                options: [
-                  "A. static int x = 5;",
-                  "B. auto int x = 5;",
-                  "C. extern int x = 5;",
-                  "D. register int x = 5;"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 132,
-                prompt: "132.What happens when the following add() function is called with 5 and 3?",
-                code: "int add(int a, int b)\n{\n    return a + b;\n}",
-                options: [
-                  "A. It prints 8",
-                  "B. It returns 8",
-                  "C. It returns 5",
-                  "D. It returns no value"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 133,
-                prompt: "133.A function does not accept arguments but returns an integer result. Which form is suitable?",
-                options: [
-                  "A. void get()",
-                  "B. int get()",
-                  "C. void get(int n)",
-                  "D.int get(int n)"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 134,
-                prompt: "134.What would happen when the following user-defined function display() is called ?",
-                code: "void display()\n{\n    int a = 5, b = 4;\n    printf(\"%d\", a * b);\n}",
-                options: [
-                  "A. The function displays 20",
-                  "B. The function returns 20",
-                  "C. The function receives 5 and 4 as arguments",
-                  "D. The function produces a compilation error"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 135,
-                prompt: "135.Identify the storage class of ‘a’ in the following code.",
-                code: "void func()\n{\n    int a;\n    Static int b;\n    extern int c;\n}",
-                options: [
-                  "A. a–auto",
-                  "B. a–static",
-                  "C. a–extern",
-                  "D. a–register"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 136,
-                prompt: "136.What happens when the function greatNum() is called?",
-                code: "int greatNum(){\n    return (10 > 20) ? 10 : 20;\n}",
-                options: [
-                  "A. The function returns 10",
-                  "B. The function returns 20",
-                  "C. The function returns 0",
-                  "D. The function produces a compilation error"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 137,
-                prompt: "137.What you should do if the following function needs to return a decimal value?",
-                code: "average()\n{\n    float a = 10.5, b = 20.5;\n    return (a + b) / 2;\n}",
-                options: [
-                  "A. Declare average() with a float return type",
-                  "B. Declare average() with an int return type",
-                  "C. Declare average() with a void return type",
-                  "D. Declare average() with a char return type"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 138,
-                prompt: "138.Which variable can be accessed inside the function display() in the following C program?",
-                code: "int x = 10;\nvoid display()\n{\n    int y = 20;\n    printf(\"%d %d\", x, y);\n}",
-                options: [
-                  "A. Only x can be accessed",
-                  "B. Only y can be accessed",
-                  "C. Both x and y can be accessed",
-                  "D. Neither x nor y can be accessed"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 139,
-                prompt: "139.What would happen when the function count() is called twice?",
-                code: "void count()\n{\n    static int n = 1;\n    printf(\"%d \", n);\n    n++;\n}",
-                options: [
-                  "A. The function displays 1 1",
-                  "B. The function displays 1 2",
-                  "C. The function displays 2 2",
-                  "D. The function displays 2 1"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 140,
-                prompt: "140.How would you declare a local variable if it needs to retain its value between successive function calls?",
-                options: [
-                  "A. Declare it as auto",
-                  "B. Declare it as static",
-                  "C. Declare it as extern",
-                  "D. Declare it as register"
-                ],
-                correctIndex: 1
-              }
-            ]
-          },
-          {
-            id: "module-5",
-            tabLabel: "Module 5",
-            heading: "MODULE-5 · OBJECTIVE TYPE OF QUESTIONS (MCQ)",
-            questions: [
-              {
-                id: 161,
-                prompt: "161.Identify the statement that writes formatted data into a file.",
-                options: [
-                  "A. printf(fp, \"%d\", n);",
-                  "B. scanf(fp, \"%d\", &n);",
-                  "C. fprintf(fp, \"%d\", n);",
-                  "D. fscanf(fp, \"%d\", &n);"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 162,
-                prompt: "162.How would you initialize a structure variable named student with roll number 101, name \"Ravi\", and marks 85?",
-                options: [
-                  "A. student = {101, \"Ravi\", 85};",
-                  "B. struct student = (101, \"Ravi\", 85);",
-                  "C. student (101, \"Ravi\", 85);",
-                  "D. student -> {101, \"Ravi\", 85};"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 163,
-                prompt: "163.A program needs to store details of 5 books. Which declaration is appropriate?",
-                options: [
-                  "A. struct Book b;",
-                  "B. struct Book b[5];",
-                  "C. union Book b[5];",
-                  "D. Book[5] b;"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 164,
-                prompt: "164.Which statement accesses the name member of student?",
-                options: [
-                  "A. student->name",
-                  "B. student.name",
-                  "C. student:name",
-                  "D. name.student"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 165,
-                prompt: "165.A program needs to store either a student's age or GPA using the same memory location. Which is suitable?",
-                options: [
-                  "A. Structure",
-                  "B. Union",
-                  "C. Array",
-                  "D. Function"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 166,
-                prompt: "166.Identify the statement that opens data.txt for appending.",
-                options: [
-                  "A. fp = fopen(\"data.txt\", \"r\");",
-                  "B. fp = fopen(\"data.txt\", \"w\");",
-                  "C. fp = fopen(\"data.txt\", \"a\");",
-                  "D. fp = fopen(\"data.txt\", \"r+\");"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 167,
-                prompt: "167.Which approach would you use to compare two structure variables containing student details in C?",
-                options: [
-                  "A. Compare individual members",
-                  "B. Compare using == directly",
-                  "C. Use sizeof() only",
-                  "D. Use fopen()"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 168,
-                prompt: "168.Which statement changes the marks of student ‘s’ to 95?",
-                options: [
-                  "A. s.marks = 95;",
-                  "B. s->marks = 95;",
-                  "C. marks.s = 95;",
-                  "D. s:marks = 95;"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 169,
-                prompt: "169.If u.x = 25 and then u.y = 10.5 in a union, which value is currently stored?",
-                options: [
-                  "A. Both values independently",
-                  "B. Only x",
-                  "C. Only y",
-                  "D. Neither"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 170,
-                prompt: "170.A student structure contains marks[5]. Which expression accesses the third mark?",
-                options: [
-                  "A. s.marks[2]",
-                  "B. s.marks[3]",
-                  "C. s[2].marks",
-                  "D. s.marks(2)"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 171,
-                prompt: "171.Find the statement that assigns 25 to the age member of structure variable s.",
-                options: [
-                  "A. s->age = 25;",
-                  "B. s.age = 25;",
-                  "C. s:age = 25;",
-                  "D. age.s = 25;"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 172,
-                prompt: "172.Identify the declaration suitable for storing 10 employee records.",
-                options: [
-                  "A. struct Employee e;",
-                  "B. struct Employee e[10];",
-                  "C. union Employee e[10];",
-                  "D. struct Employee[10] e;"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 173,
-                prompt: "173.Which code would you use to display a student's marks stored in a structure?",
-                options: [
-                  "A. printf(\"%d\", s.marks);",
-                  "B. printf(\"%d\", marks);",
-                  "C. scanf(\"%d\", s.marks);",
-                  "D. printf(\"%s\", s.marks);"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 174,
-                prompt: "174.Identify the statement that correctly accesses the marks of student ‘s’.",
-                code: "struct Student {\n    int marks;\n};\nstruct Student s;",
-                options: [
-                  "A. s->marks",
-                  "B. s.marks",
-                  "C. s:marks",
-                  "D. s::marks"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 175,
-                prompt: "175.Which statement writes name into file fp?",
-                code: "char name[] = \"Ravi\";",
-                options: [
-                  "A. fgets(name, fp);",
-                  "B. fputs(name, fp);",
-                  "C. fgetc(name, fp);",
-                  "D. fscanf(name, fp);"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 176,
-                prompt: "176.Identify the statement that opens a file for writing.",
-                options: [
-                  "A. fp = fopen(\"data.txt\", \"r\");",
-                  "B. fp = fopen(\"data.txt\", \"w\");",
-                  "C. fp = fopen(\"data.txt\", \"a\");",
-                  "D. fp = fopen(\"data.txt\", \"r+\");"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 177,
-                prompt: "177.Which statement correctly initializes a structure variable?",
-                code: "struct Student {\n    int roll;\n    float marks;\n};",
-                options: [
-                  "A. struct Student s = {1, 85.5};",
-                  "B. Student s = (1, 85.5);",
-                  "C. struct s Student = {1, 85.5};",
-                  "D. Student = {1, 85.5};"
-                ],
-                correctIndex: 0
-              },
-              {
-                id: 178,
-                prompt: "178.A student record stores marks for 5 subjects. Which structure design is most appropriate?",
-                options: [
-                  "A. struct Student { int marks; }",
-                  "B. struct Student { int marks[5]; };",
-                  "C. union Student { int marks[5]; }",
-                  "D. struct Student { int marks*; };"
-                ],
-                correctIndex: 1
-              },
-              {
-                id: 179,
-                prompt: "179.Identify the statement that adds new student records to an existing file without deleting the previous records.",
-                options: [
-                  "A. fopen(\"student.txt\", \"r\")",
-                  "B. fopen(\"student.txt\", \"w\")",
-                  "C. fopen(\"student.txt\", \"a\")",
-                  "D. fopen(\"student.txt\", \"r+\")"
-                ],
-                correctIndex: 2
-              },
-              {
-                id: 180,
-                prompt: "180.Find the statement that writes a string to a file pointed to by fp.",
-                options: [
-                  "A. fputs(\"Hello\", fp);",
-                  "B. fgets(\"Hello\", fp);",
-                  "C. fprintf(fp);",
-                  "D. fwrite(fp, \"Hello\");"
-                ],
-                correctIndex: 0
-              }
-            ]
-          }
-        ];
+    <section id="questions-container" class="questions-list" aria-live="polite"></section>
 
-        const STORAGE_KEY = "c_mcq_quiz_answers_v1";
-        let activeModuleId = MODULES[0].id;
-        let selectedAnswers = loadAnswers();
+    <div class="footer-actions">
+      <button id="show-score-btn" type="button" class="primary-btn">Show Score</button>
+      <button id="reset-bottom-btn" type="button" class="secondary-btn">Reset Module</button>
+    </div>
 
-        const moduleTabsEl = document.getElementById("moduleTabs");
-        const questionsContainerEl = document.getElementById("questionsContainer");
-        const moduleHeadingEl = document.getElementById("moduleHeading");
-        const moduleQuestionCountEl = document.getElementById("moduleQuestionCount");
-        const overallProgressTextEl = document.getElementById("overallProgressText");
-        const moduleProgressTextEl = document.getElementById("moduleProgressText");
-        const scorePanelEl = document.getElementById("scorePanel");
-        const scoreOverallTextEl = document.getElementById("scoreOverallText");
-        const scoreGridEl = document.getElementById("scoreGrid");
-        const topShowScoreBtn = document.getElementById("topShowScoreBtn");
-        const bottomShowScoreBtn = document.getElementById("bottomShowScoreBtn");
-        const resetModuleBtn = document.getElementById("resetModuleBtn");
-        const resetAllBtn = document.getElementById("resetAllBtn");
+    <div id="score-panel" class="score-panel" hidden></div>
+  </main>
 
-        function loadAnswers() {
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            return raw ? JSON.parse(raw) : {};
-          } catch {
-            return {};
+  <script>
+    const QUIZ_MODULES = [{"id":"module-1","tabLabel":"Module I","title":"MODULE I","subtitle":"Multiple Choice Questions (1 Mark):","questions":[{"id":1,"question":"1. What is Virtual Reality (VR)?","options":["A. A technology that creates an immersive, computer-generated environment","B. A programming language for game development","C. A cloud storage platform","D. A type of operating system"],"answerIndex":0},{"id":2,"question":"2. Who introduced the term \"Virtual Reality\" in the late 1980s?","options":["A. Ivan Sutherland","B. Jaron Lanier","C. John McCarthy","D. Tim Berners-Lee"],"answerIndex":1},{"id":3,"question":"3. Which of the following is the primary objective of Virtual Reality?","options":["A. Data compression","B. Creating immersive and interactive experiences","C. Database management","D. Web hosting"],"answerIndex":1},{"id":4,"question":"4. Which VR concept makes the users feel as if they are physically present inside the virtual environment?","options":["A. Networking","B. Presence","C. Encryption","D. Compilation"],"answerIndex":1},{"id":5,"question":"5. Which technology is mainly used for immersive gaming and simulation?","options":["A. Virtual Reality","B. Spreadsheet Software","C. Compiler","D. Firewall"],"answerIndex":0},{"id":6,"question":"6. Which of the following is a hardware component of a VR system?","options":["A. Unity","B. Blender","C. VR Headset","D. Unreal Engine"],"answerIndex":2},{"id":7,"question":"7. Which software is primarily used for creating 3D models for VR applications?","options":["A. Blender","B. Microsoft Word","C. Notepad++","D. Excel"],"answerIndex":0},{"id":8,"question":"8. Which game engine is widely used for Virtual Reality development?","options":["A. Photoshop","B. Unity","C. AutoCAD only","D. Oracle SQL"],"answerIndex":1},{"id":9,"question":"9. What is Microsoft Azure Storage mainly used for in VR applications?","options":["A. Manufacture VR headsets","B. Store VR assets such as 3D models and simulations","C. Replace VR sensors","D. Increase monitor resolution"],"answerIndex":1},{"id":10,"question":"10. Which device is used to detect user movement in a VR system?","options":["A. Motion Controller","B. Printer","C. Scanner","D. Speaker"],"answerIndex":0},{"id":11,"question":"11. How would you use Virtual Reality in an educational institution?","options":["A. By creating immersive virtual classrooms and simulations","B. By reducing the number of teachers required","C. By replacing all textbooks with videos","D. By increasing internet bandwidth"],"answerIndex":0},{"id":12,"question":"12. What approach would you use to select VR hardware for a training application?","options":["A. Choose hardware based on the application's requirements","B. Always choose the cheapest hardware available","C. Use any hardware regardless of the application","D. Avoid using hardware and rely on software alone"],"answerIndex":0},{"id":13,"question":"13. How would you use a game engine in VR application development?","options":["A. By creating and deploying the VR application","B. By storing user passwords","C. By providing internet connectivity","D. By printing 3D models"],"answerIndex":0},{"id":14,"question":"14. What would happen if tracking accuracy in a VR system is poor?","options":["A. It reduces immersion and affects user experience","B. It improves the frame rate","C. It increases battery life","D. It has no effect on the experience"],"answerIndex":0},{"id":15,"question":"15. What approach would you use to resolve tracking failure in a VR headset?","options":["A. Check the tracking sensors and restart the VR system if necessary","B. Discard the headset immediately","C. Ignore the issue and continue","D. Increase the display resolution"],"answerIndex":0},{"id":16,"question":"16. How would you store a very large VR application?","options":["A. By storing it using Microsoft Azure Cloud Storage","B. By deleting the application permanently","C. By compressing it into a text file","D. By reducing the headset's resolution"],"answerIndex":0},{"id":17,"question":"17. How would you use 3D modeling tools in VR application development?","options":["A. By creating 3D objects and virtual environments","B. By managing cloud storage accounts","C. By compiling program code","D. By providing internet security"],"answerIndex":0},{"id":18,"question":"18. What approach would you use to improve the sense of presence in a VR environment?","options":["A. Using realistic graphics and accurate tracking","B. Reducing the field of view","C. Lowering the frame rate","D. Removing audio feedback"],"answerIndex":0},{"id":19,"question":"19. How would you host and share a VR application with multiple users?","options":["A. By deploying it using Microsoft Azure Cloud Services","B. By storing it only on a single local machine","C. By emailing the application file to each user","D. By printing the application code"],"answerIndex":0},{"id":20,"question":"20. What would happen if a VR application has low immersion?","options":["A. It reduces the sense of presence","B. It increases processing speed","C. It improves tracking accuracy","D. It has no impact on the user"],"answerIndex":0}]},{"id":"module-2","tabLabel":"Module II","title":"MODULE II","subtitle":"Multiple Choice Questions (1 Mark):","questions":[{"id":1,"question":"1. Which human factor enables users to perceive depth and distance in a virtual environment?","options":["A. Auditory Perception","B. Visual Perception","C. Memory","D. Motion Tracking"],"answerIndex":1},{"id":2,"question":"2. Which of the following creates realistic sound in a Virtual Reality environment?","options":["A. Motion Controller","B. 3D Audio","C. Eye Tracking","D. Cloud Storage"],"answerIndex":1},{"id":3,"question":"3. What causes motion sickness in VR?","options":["A. High resolution","B. Movement mismatch","C. Fast internet","D. Cloud storage"],"answerIndex":1},{"id":4,"question":"4. Which type of Virtual Reality provides the highest level of immersion?","options":["A. Non-Immersive VR","B. Semi-Immersive VR","C. Fully Immersive VR","D. Desktop VR"],"answerIndex":2},{"id":5,"question":"5. Which type of Virtual Reality uses a standard computer monitor without a headset?","options":["A. Fully Immersive VR","B. Semi-Immersive VR","C. Non-Immersive VR","D. Mixed Reality"],"answerIndex":2},{"id":6,"question":"6. What is eye tracking in Virtual Reality?","options":["A. A method of storing data","B. A method of monitoring the user's eye movement","C. A method of improving internet speed","D. A method of compressing images"],"answerIndex":1},{"id":7,"question":"7. Which type of touch feedback provides vibration to the user?","options":["A. Thermal Feedback","B. Vibration Feedback","C. Force Feedback","D. Pressure Feedback"],"answerIndex":1},{"id":8,"question":"8. Which visual cue helps in depth perception in VR?","options":["A. Binocular depth cues","B. Keyboard input","C. Internet speed","D. Cloud storage"],"answerIndex":0},{"id":9,"question":"9. Which cognitive factor helps users concentrate on important virtual objects?","options":["A. Attention and Focus","B. Networking","C. Compression","D. Rendering"],"answerIndex":0},{"id":10,"question":"10. What are the fields in which Virtual Reality is widely used?","options":["A. Gaming and Training","B. Agriculture only","C. Banking only","D. Printing"],"answerIndex":0},{"id":11,"question":"11. What is the main idea of visual perception in Virtual Reality?","options":["A. Helping users see the 3D environment","B. Storing data","C. Boosting bandwidth","D. Charging the battery"],"answerIndex":0},{"id":12,"question":"12. How does 3D audio relate to the VR experience?","options":["A. It improves immersion","B. It improves field of view","C. It improves data storage","D. It improves internet speed"],"answerIndex":0},{"id":13,"question":"13. What is meant by sensory feedback in Virtual Reality?","options":["A. Letting users feel touch and motion","B. Storing data in the cloud","C. Providing higher resolution","D. Providing faster internet"],"answerIndex":0},{"id":14,"question":"14. How does eye tracking relate to user interaction in Virtual Reality?","options":["A. It supports natural interaction","B. It stores passwords","C. It increases internet speed","D. It makes headsets lighter"],"answerIndex":0},{"id":15,"question":"15. What is the main idea behind motion sickness in Virtual Reality?","options":["A. A mismatch between visual and physical motion","B. High display resolution","C. Fast internet connection","D. Cloud limitations"],"answerIndex":0},{"id":16,"question":"16. What is meant by non-immersive VR?","options":["A. VR experienced through standard computer displays","B. VR that uses full haptic feedback","C. VR that uses walking simulation","D. VR that uses precise eye tracking"],"answerIndex":0},{"id":17,"question":"17. How does attention and focus relate to user interaction in VR?","options":["A. They help users interact with objects","B. They increase internet speed","C. They reduce storage","D. They improve battery life"],"answerIndex":0},{"id":18,"question":"18. What is meant by depth cues in Virtual Reality?","options":["A. Visual signals that help users judge distance","B. Signals that increase frame rate","C. Signals that reduce app size","D. Signals that improve connectivity"],"answerIndex":0},{"id":19,"question":"19. How does memory relate to learning in Virtual Reality?","options":["A. It improves understanding and skills","B. It improves battery life","C. It improves tracking accuracy","D. It improves model compression"],"answerIndex":0},{"id":20,"question":"20. What is the main idea behind using fully immersive VR for training?","options":["A. Providing realistic learning experiences","B. Lowering the cost of training in every case","C. Removing the need for an internet connection","D. Removing the need for 3D models"],"answerIndex":0}]},{"id":"module-3","tabLabel":"Module III","title":"MODULE III","subtitle":"Multiple Choice Questions (1 Mark):","questions":[{"id":1,"question":"1. What is the main idea behind a Head Mounted Display (HMD) in Virtual Reality?","options":["A. To provide an immersive visual experience","B. To store VR applications","C. To connect to the internet","D. To print VR content"],"answerIndex":0},{"id":2,"question":"2. What is meant by \"Field of View (FOV)\" in a VR headset?","options":["A. The speed of image updates","B. The extent of the virtual world a user can see","C. The sharpness of the display","D. The battery life of the headset"],"answerIndex":1},{"id":3,"question":"3. How does optical tracking relate to detecting a user's movement?","options":["A. It uses magnetic fields","B. It uses cameras and sensors","C. It uses sound waves","D. It uses Wi-Fi signals"],"answerIndex":1},{"id":4,"question":"4. How does resolution relate to the visual quality of a VR headset display?","options":["A. Higher resolution gives sharper, clearer images","B. Higher resolution reduces sound quality","C. Resolution has no effect on image clarity","D. Lower resolution always improves comfort"],"answerIndex":0},{"id":5,"question":"5. How does the refresh rate relate to the images displayed by an HMD?","options":["A. It counts the number of controllers connected","B. It is the number of images displayed per second","C. It is the battery charging speed","D. It is the number of sensors used"],"answerIndex":1},{"id":6,"question":"6. What is the main idea behind a motion platform in a VR system?","options":["A. To play audio in VR","B. To simulate physical movement like walking","C. To track eye movement","D. To charge the headset"],"answerIndex":1},{"id":7,"question":"7. How does magnetic tracking relate to the working principle of position sensing?","options":["A. It measures magnetic field strength and orientation","B. It uses infrared cameras","C. It uses sound waves","D. It uses laser beams"],"answerIndex":0},{"id":8,"question":"8. What is the main idea behind haptic feedback in VR systems?","options":["A. To improve visual resolution","B. To provide a sense of touch through vibrations or force","C. To increase refresh rate","D. To reduce headset weight"],"answerIndex":1},{"id":9,"question":"9. Which of the following illustrates a Head Mounted Display (HMD)?","options":["A. Xbox controller","B. HTC Vive","C. VR glove","D. Motion platform"],"answerIndex":1},{"id":10,"question":"10. How does Microsoft Azure relate to supporting VR hardware systems?","options":["A. By providing cloud computing services for data processing","B. By manufacturing HMDs","C. By producing haptic gloves","D. By designing VR controllers"],"answerIndex":0},{"id":11,"question":"11. How would you detect the rotation of a VR headset?","options":["A. By using a gyroscope","B. By using a speaker","C. By using a cloud server","D. By using a keyboard"],"answerIndex":0},{"id":12,"question":"12. What would happen if an HMD has a very low refresh rate?","options":["A. The user would feel discomfort or motion sickness","B. The image becomes sharper","C. Battery life increases","D. Tracking accuracy improves"],"answerIndex":0},{"id":13,"question":"13. What approach would you use to track a VR headset without external cameras?","options":["A. Use inertial tracking with an accelerometer and gyroscope","B. Use only a Wi-Fi router","C. Use a printed marker board","D. Use cloud storage"],"answerIndex":0},{"id":14,"question":"14. What approach would you use to improve the sense of touch in a VR game?","options":["A. Adding haptic feedback devices such as vibrating gloves or controllers","B. Increasing screen resolution","C. Reducing frame rate","D. Adding more cloud storage"],"answerIndex":0},{"id":15,"question":"15. How would you select input devices for a VR system?","options":["A. By using controllers, data gloves, and motion platforms","B. By using cloud servers and databases","C. By using speakers and microphones only","D. By using monitors and printers"],"answerIndex":0},{"id":16,"question":"16. What would happen if a magnetic tracking system is used near metal objects?","options":["A. Tracking accuracy is disturbed due to interference","B. Tracking accuracy improves","C. Battery life increases","D. Frame rate improves"],"answerIndex":0},{"id":17,"question":"17. What approach would you use to reduce the screen-door effect in a VR headset?","options":["A. Use a headset with higher resolution","B. Reduce the field of view","C. Turn off tracking sensors","D. Increase headset weight"],"answerIndex":0},{"id":18,"question":"18. How would you give users the feeling of walking in a VR training system?","options":["A. By using a motion platform","B. By using cloud storage","C. By using a VR controller","D. By using a speaker system"],"answerIndex":0},{"id":19,"question":"19. What might happen if a VR headset has a very narrow field of view?","options":["A. The user's immersion and peripheral vision would decrease","B. The user's tracking accuracy would improve","C. The frame rate would increase","D. Battery life would increase"],"answerIndex":0},{"id":20,"question":"20. How would you use Microsoft Azure for cloud-based data processing in a VR application?","options":["A. By using Azure Virtual Machines","B. By using a VR controller","C. By using a motion platform","D. By using a haptic glove"],"answerIndex":0}]},{"id":"module-4","tabLabel":"Module IV","title":"MODULE IV","subtitle":"Multiple Choice Questions (1 Mark):","questions":[{"id":1,"question":"1. How would you use Unity to create a basic VR scene?","options":["A. By creating a 3D scene and adding VR components","B. By creating only text documents","C. By editing audio files only","D. By creating spreadsheets"],"answerIndex":0},{"id":2,"question":"2. How would you let a user pick up an object in VR?","options":["A. By using selection and manipulation","B. By printing a document","C. By formatting text","D. By sending an email"],"answerIndex":0},{"id":3,"question":"3. How would you use navigation in a VR application?","options":["A. By allowing the user to move through the virtual environment","B. By increasing the screen resolution","C. By storing user passwords","D. By changing the headset weight"],"answerIndex":0},{"id":4,"question":"4. What approach would you use to reduce delay (latency) in a VR application?","options":["A. Optimize the application performance","B. Add more unnecessary objects","C. Reduce the refresh rate","D. Add more complex models"],"answerIndex":0},{"id":5,"question":"5. What would happen if the frame rate of a VR application becomes very low?","options":["A. The experience becomes less smooth and may cause discomfort","B. The application always becomes faster","C. The display becomes brighter","D. Interaction always improves"],"answerIndex":0},{"id":6,"question":"6. How would you use Unreal Engine for VR development?","options":["A. By creating and developing interactive 3D VR environments","B. By storing only text files","C. By creating spreadsheets","D. By editing documents"],"answerIndex":0},{"id":7,"question":"7. What approach would you use to improve the performance of a VR scene that has complex 3D models?","options":["A. Optimize the models and scene","B. Add more models","C. Add more unnecessary effects","D. Disable interaction"],"answerIndex":0},{"id":8,"question":"8. How would you use Microsoft Azure to store data generated by a VR application?","options":["A. By using Azure cloud storage services","B. By using a VR controller","C. By increasing the field of view","D. By changing the 3D model"],"answerIndex":0},{"id":9,"question":"9. What approach would you use to store performance logs of a VR application for later analysis?","options":["A. Use a cloud-based storage service like Azure","B. Increase the headset resolution","C. Change the interaction technique","D. Increase the number of 3D objects"],"answerIndex":0},{"id":10,"question":"10. What approach would you use to store the data of a simple VR application with cloud support?","options":["A. Use Microsoft Azure","B. Use Calculator","C. Use Paint","D. Use Notepad"],"answerIndex":0},{"id":11,"question":"11. How would you select an object in a VR environment using a controller?","options":["A. By pointing at the object and using a selection/interaction technique","B. By shouting a voice command only","C. By restarting the application","D. By increasing cloud storage"],"answerIndex":0},{"id":12,"question":"12. How would you create a 3D model for a VR scene?","options":["A. By using a 3D modeling tool to design and shape the object","B. By writing plain text descriptions","C. By recording audio narration","D. By increasing internet speed"],"answerIndex":0},{"id":13,"question":"13. How would you use teleportation navigation in a VR scene?","options":["A. By pointing the controller at a location and pressing a button to instantly move there","B. By physically walking across the room only","C. By typing coordinates on a keyboard","D. By using cloud storage"],"answerIndex":0},{"id":14,"question":"14. What might happen to the VR user experience if the frame rate drops below 30 FPS?","options":["A. The experience becomes less smooth and may cause discomfort","B. The visuals become sharper","C. The tracking becomes more accurate","D. The application uses less storage"],"answerIndex":0},{"id":15,"question":"15. What approach would you use to test a VR interaction before final deployment?","options":["A. Use the engine's play/simulator mode","B. Deploy directly to all users","C. Skip testing entirely","D. Test only on paper"],"answerIndex":0},{"id":16,"question":"16. How would you build a VR application?","options":["A. By using a game engine such as Unity or Unreal Engine","B. By using Excel and Word","C. By using only Azure Storage and Azure SQL","D. By using Chrome and Firefox"],"answerIndex":0},{"id":17,"question":"17. What approach would you use to build the virtual environment in VR development?","options":["A. Use a 3D modeling tool to create the 3D models","B. Use a database tool to manage cloud data","C. Use a compiler to compile source code","D. Use a router to provide internet connectivity"],"answerIndex":0},{"id":18,"question":"18. What might happen if VR performance logs are not stored for analysis?","options":["A. Performance problems may remain unidentified and unresolved","B. The frame rate would automatically increase","C. The headset resolution would improve","D. Tracking would become more accurate"],"answerIndex":0},{"id":19,"question":"19. How would you deploy a VR application built in Unity to the cloud?","options":["A. By hosting/publishing the built application using a Microsoft Azure cloud service","B. By printing the source code","C. By emailing the project file to users","D. By disconnecting from the internet"],"answerIndex":0},{"id":20,"question":"20. What approach would you use to add cloud support for storing data in a simple VR application?","options":["A. Use Azure Storage","B. Use Azure DevOps","C. Use Azure Bot Service","D. Use Azure Machine Learning"],"answerIndex":0}]},{"id":"module-5","tabLabel":"Module V","title":"MODULE V","subtitle":"Multiple Choice Questions (1 Mark):","questions":[{"id":1,"question":"1. What would happen if Azure Remote Rendering is used in a VR application?","options":["A. High-quality 3D content is streamed to the VR application","B. Music files are played","C. VR text documents are edited","D. Headset battery life is increased"],"answerIndex":0},{"id":2,"question":"2. How would you use Azure Digital Twins in a VR project?","options":["A. By representing real-world environments in VR","B. By storing user passwords","C. By editing 3D models offline","D. By increasing frame rate"],"answerIndex":0},{"id":3,"question":"3. How would you use Azure Spatial Anchors in a VR application?","options":["A. By creating persistent anchor points for multi-user VR sessions","B. By increasing screen resolution","C. By charging the VR headset","D. By creating 3D models"],"answerIndex":0},{"id":4,"question":"4. How would you share a virtual object among multiple VR users at the same physical location?","options":["A. By using shared Azure Spatial Anchors","B. By giving each user a separate offline copy","C. By turning off networking","D. By reducing headset resolution"],"answerIndex":0},{"id":5,"question":"5. What would happen if a VR application uses cloud-based collaboration?","options":["A. Multiple users can interact together in a shared virtual environment","B. The VR headset will stop tracking movement","C. The display will become smaller","D. The application will work without any network connection"],"answerIndex":0},{"id":6,"question":"6. What approach would you use to deploy a VR application to the cloud?","options":["A. Use Azure App Service or Azure Virtual Machines","B. Save the file locally only","C. Print the application","D. Disable internet connection"],"answerIndex":0},{"id":7,"question":"7. How would you render very detailed 3D models on a headset with limited processing power?","options":["A. By using Azure Remote Rendering","B. By deleting the 3D models","C. By lowering the frame rate manually","D. By disconnecting from Azure"],"answerIndex":0},{"id":8,"question":"8. How would you use Azure to simulate a real factory environment inside a VR application?","options":["A. By using Azure Digital Twins to create a digital model of the factory","B. By using a notepad","C. By using a spreadsheet","D. By using Paint"],"answerIndex":0},{"id":9,"question":"9. What approach would you use to let multiple users share the same virtual space at the same real-world location?","options":["A. Use Azure Spatial Anchors","B. Use Azure DevOps","C. Use Azure Bot Service","D. Use Azure Cognitive Search"],"answerIndex":0},{"id":10,"question":"10. How would you use Azure services to support VR development?","options":["A. By using Azure Spatial Anchors, Azure Remote Rendering and Azure Digital Twins","B. By using Microsoft Word, Excel and PowerPoint","C. By using Paint, Notepad and Calculator","D. By using only a web browser"],"answerIndex":0},{"id":11,"question":"11. What approach would you use to display high-quality 3D content in a VR application using Azure?","options":["A. Use Azure Remote Rendering to stream the 3D content","B. Use Azure to store user login details","C. Use Azure to provide voice chat features","D. Use Azure to compress video files"],"answerIndex":0},{"id":12,"question":"12. What would happen if Azure Digital Twins is used in a VR application?","options":["A. A digital simulation of the real environment is created inside the VR app","B. 3D audio effects are provided","C. Eye movement is tracked","D. Headset weight is reduced"],"answerIndex":0},{"id":13,"question":"13. How would you use Azure Spatial Anchors to support collaboration in VR?","options":["A. By sharing virtual objects at common physical locations","B. By increasing headset battery life","C. By reducing internet bandwidth","D. By improving audio clarity"],"answerIndex":0},{"id":14,"question":"14. How would you let multiple VR users interact within the same virtual environment?","options":["A. By using Azure Spatial Anchors for a shared spatial experience","B. By giving each user a separate offline application","C. By disabling internet connectivity","D. By reducing the frame rate"],"answerIndex":0},{"id":15,"question":"15. What would happen if VR users use shared spatial anchors?","options":["A. They can see the same shared virtual content at the same physical location","B. Each user sees a completely different environment","C. The application stops working","D. Tracking accuracy decreases"],"answerIndex":0},{"id":16,"question":"16. How would you use Azure to deploy a VR application to the cloud?","options":["A. By using Azure App Service or an Azure Virtual Machine","B. By using a local USB drive only","C. By using a printed manual","D. By using a VR headset's internal memory only"],"answerIndex":0},{"id":17,"question":"17. What approach would you use to reduce the processing load of complex scenes on a VR headset?","options":["A. Using Azure Remote Rendering to offload rendering to the cloud","B. Increasing the headset's field of view","C. Disabling all tracking sensors","D. Lowering the internet speed"],"answerIndex":0},{"id":18,"question":"18. What approach would you use to simulate a real-world environment in VR using Azure?","options":["A. Use Azure Digital Twins","B. Use Azure DevOps","C. Use Azure Bot Service","D. Use Azure Cognitive Search"],"answerIndex":0},{"id":19,"question":"19. How would you use Azure Spatial Anchors in a Unity VR project?","options":["A. By integrating spatial anchors to maintain shared virtual positions","B. By compiling the Unity project","C. By increasing frame rate","D. By reducing application size"],"answerIndex":0},{"id":20,"question":"20. What would happen if a VR collaboration app fails to connect to Azure cloud services?","options":["A. Users may not be able to share the same virtual environment or session","B. The application runs faster","C. Tracking accuracy improves","D. Battery life increases"],"answerIndex":0}]}];
+    let activeModuleIndex = 0;
+    const answersByModule = {};
+    const scoreVisibleByModule = {};
+
+    const tabsEl = document.getElementById('tabs');
+    const headingEl = document.getElementById('module-heading');
+    const progressEl = document.getElementById('module-progress');
+    const questionsEl = document.getElementById('questions-container');
+    const scorePanelEl = document.getElementById('score-panel');
+    const showScoreBtn = document.getElementById('show-score-btn');
+    const resetTopBtn = document.getElementById('reset-top-btn');
+    const resetBottomBtn = document.getElementById('reset-bottom-btn');
+
+    function getModuleAnswers(moduleId) {
+      if (!answersByModule[moduleId]) {
+        answersByModule[moduleId] = {};
+      }
+      return answersByModule[moduleId];
+    }
+
+    function computeStats(mod) {
+      const selections = getModuleAnswers(mod.id);
+      let answered = 0;
+      let correct = 0;
+      for (const q of mod.questions) {
+        if (selections[q.id] !== undefined) {
+          answered++;
+          if (selections[q.id] === q.answerIndex) {
+            correct++;
           }
         }
+      }
+      return { answered, correct, total: mod.questions.length };
+    }
 
-        function saveAnswers() {
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedAnswers));
-          } catch {
-            // Ignore storage unavailability
-          }
-        }
+    function renderTabs() {
+      tabsEl.innerHTML = '';
+      QUIZ_MODULES.forEach((mod, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn' + (idx === activeModuleIndex ? ' active' : '');
+        btn.textContent = mod.tabLabel;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', idx === activeModuleIndex ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          activeModuleIndex = idx;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
 
-        function getModuleStats(mod) {
-          let answered = 0;
-          let correct = 0;
-          for (const q of mod.questions) {
-            if (Object.prototype.hasOwnProperty.call(selectedAnswers, q.id)) {
-              answered += 1;
-              if (selectedAnswers[q.id] === q.correctIndex) {
-                correct += 1;
-              }
-            }
-          }
-          return { answered, correct, total: mod.questions.length };
-        }
+    function renderModuleHeader(mod, stats) {
+      headingEl.textContent = mod.title + ' · ' + mod.subtitle;
+      progressEl.textContent = 'Answered ' + stats.answered + ' / ' + stats.total + ' · Correct ' + stats.correct;
+    }
 
-        function getOverallStats() {
-          let answered = 0;
-          let correct = 0;
-          let total = 0;
-          for (const mod of MODULES) {
-            const st = getModuleStats(mod);
-            answered += st.answered;
-            correct += st.correct;
-            total += st.total;
-          }
-          return { answered, correct, total };
-        }
+    function renderScorePanel(mod, stats) {
+      if (!scoreVisibleByModule[mod.id]) {
+        scorePanelEl.hidden = true;
+        return;
+      }
+      const percentage = Math.round((stats.correct / stats.total) * 100);
+      scorePanelEl.hidden = false;
+      scorePanelEl.innerHTML = '';
 
-        function createCheckIcon() {
-          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          svg.setAttribute("width", "16");
-          svg.setAttribute("height", "16");
-          svg.setAttribute("viewBox", "0 0 24 24");
-          svg.setAttribute("fill", "none");
-          svg.setAttribute("stroke", "currentColor");
-          svg.setAttribute("stroke-width", "2.5");
-          svg.setAttribute("stroke-linecap", "round");
-          svg.setAttribute("stroke-linejoin", "round");
-          svg.setAttribute("aria-hidden", "true");
-          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          path.setAttribute("d", "M20 6 9 17l-5-5");
-          svg.appendChild(path);
-          return svg;
-        }
+      const title = document.createElement('p');
+      title.className = 'score-title';
+      title.textContent = mod.tabLabel + ' Score: ' + stats.correct + ' / ' + stats.total + ' (' + percentage + '%)';
 
-        function createCrossIcon() {
-          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          svg.setAttribute("width", "16");
-          svg.setAttribute("height", "16");
-          svg.setAttribute("viewBox", "0 0 24 24");
-          svg.setAttribute("fill", "none");
-          svg.setAttribute("stroke", "currentColor");
-          svg.setAttribute("stroke-width", "2.5");
-          svg.setAttribute("stroke-linecap", "round");
-          svg.setAttribute("stroke-linejoin", "round");
-          svg.setAttribute("aria-hidden", "true");
-          const p1 = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          p1.setAttribute("d", "M18 6 6 18");
-          const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          p2.setAttribute("d", "m6 6 12 12");
-          svg.appendChild(p1);
-          svg.appendChild(p2);
-          return svg;
-        }
+      const detail = document.createElement('p');
+      detail.className = 'score-detail';
+      detail.textContent =
+        'Answered ' +
+        stats.answered +
+        ' of ' +
+        stats.total +
+        ' questions · Correct: ' +
+        stats.correct +
+        ' · Wrong: ' +
+        (stats.answered - stats.correct) +
+        ' · Unanswered: ' +
+        (stats.total - stats.answered);
 
-        function renderTabs() {
-          moduleTabsEl.textContent = "";
-          for (const mod of MODULES) {
-            const st = getModuleStats(mod);
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "tab-btn";
-            btn.setAttribute("role", "tab");
-            btn.setAttribute("aria-selected", mod.id === activeModuleId ? "true" : "false");
+      scorePanelEl.appendChild(title);
+      scorePanelEl.appendChild(detail);
+    }
 
-            const labelSpan = document.createElement("span");
-            labelSpan.textContent = mod.tabLabel;
+    function renderQuestions(mod) {
+      const selections = getModuleAnswers(mod.id);
+      questionsEl.innerHTML = '';
 
-            const countSpan = document.createElement("span");
-            countSpan.className = "tab-count";
-            countSpan.textContent = st.answered + "/" + st.total;
+      mod.questions.forEach((q) => {
+        const selectedIndex = selections[q.id];
+        const isAnswered = selectedIndex !== undefined;
+        const isWrong = isAnswered && selectedIndex !== q.answerIndex;
 
-            btn.appendChild(labelSpan);
-            btn.appendChild(countSpan);
+        const card = document.createElement('article');
+        card.className = 'question-card';
 
-            btn.addEventListener("click", function () {
-              if (activeModuleId !== mod.id) {
-                activeModuleId = mod.id;
-                renderAll();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }
-            });
+        const qText = document.createElement('p');
+        qText.className = 'question-text';
+        qText.textContent = q.question;
+        card.appendChild(qText);
 
-            moduleTabsEl.appendChild(btn);
-          }
-        }
+        const optsList = document.createElement('div');
+        optsList.className = 'options-list';
 
-        function renderStats() {
-          const activeMod = MODULES.find(function (m) {
-            return m.id === activeModuleId;
-          });
-          const modStats = getModuleStats(activeMod);
-          const allStats = getOverallStats();
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.disabled = isAnswered;
 
-          overallProgressTextEl.textContent =
-            allStats.answered +
-            " / " +
-            allStats.total +
-            " Answered · Score " +
-            allStats.correct;
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = optText;
+          btn.appendChild(labelSpan);
 
-          moduleProgressTextEl.innerHTML = "";
-          const prefix = document.createTextNode(activeMod.tabLabel + " · ");
-          const ansStrong = document.createElement("strong");
-          ansStrong.textContent = modStats.answered + " / " + modStats.total;
-          const mid = document.createTextNode(" answered · Score ");
-          const scoreStrong = document.createElement("strong");
-          scoreStrong.textContent = String(modStats.correct);
-
-          moduleProgressTextEl.appendChild(prefix);
-          moduleProgressTextEl.appendChild(ansStrong);
-          moduleProgressTextEl.appendChild(mid);
-          moduleProgressTextEl.appendChild(scoreStrong);
-        }
-
-        function updateScorePanel() {
-          const allStats = getOverallStats();
-          const pct = allStats.total > 0 ? Math.round((allStats.correct / allStats.total) * 100) : 0;
-          scoreOverallTextEl.textContent =
-            allStats.correct + " / " + allStats.total + " (" + pct + "%)";
-
-          scoreGridEl.textContent = "";
-          for (const mod of MODULES) {
-            const st = getModuleStats(mod);
-            const cell = document.createElement("div");
-            cell.className = "score-cell";
-
-            const label = document.createElement("div");
-            label.className = "score-cell-label";
-            label.textContent = mod.tabLabel;
-
-            const val = document.createElement("div");
-            val.className = "score-cell-value";
-            val.textContent = st.correct + " / " + st.total + " (" + st.answered + " done)";
-
-            cell.appendChild(label);
-            cell.appendChild(val);
-            scoreGridEl.appendChild(cell);
-          }
-        }
-
-        function buildQuestionCard(q) {
-          const card = document.createElement("article");
-          card.className = "question-card";
-          card.setAttribute("data-question-id", String(q.id));
-
-          const promptEl = document.createElement("p");
-          promptEl.className = "question-prompt";
-          promptEl.textContent = q.prompt;
-          card.appendChild(promptEl);
-
-          if (q.code) {
-            const preEl = document.createElement("pre");
-            preEl.className = "question-code";
-            const codeEl = document.createElement("code");
-            codeEl.textContent = q.code;
-            preEl.appendChild(codeEl);
-            card.appendChild(preEl);
-          }
-
-          const hasAnswered = Object.prototype.hasOwnProperty.call(selectedAnswers, q.id);
-          const chosenIndex = hasAnswered ? selectedAnswers[q.id] : null;
-          const isCorrectChoice = hasAnswered && chosenIndex === q.correctIndex;
-
-          const optionsGroup = document.createElement("div");
-          optionsGroup.className = "options-group";
-          optionsGroup.setAttribute("role", "group");
-          optionsGroup.setAttribute("aria-label", "Options for question " + q.id);
-
-          q.options.forEach(function (optText, idx) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "option-btn";
-
-            if (hasAnswered) {
-              btn.disabled = true;
-              if (idx === q.correctIndex) {
-                btn.classList.add("is-correct");
-              } else if (idx === chosenIndex) {
-                btn.classList.add("is-wrong");
-              } else {
-                btn.classList.add("is-dimmed");
-              }
-            }
-
-            const spanText = document.createElement("span");
-            spanText.className = "option-text";
-            spanText.textContent = optText;
-            btn.appendChild(spanText);
-
-            if (hasAnswered && idx === q.correctIndex) {
-              const status = document.createElement("span");
-              status.className = "option-status";
-              status.appendChild(createCheckIcon());
-              const lbl = document.createElement("span");
-              lbl.textContent = idx === chosenIndex ? "Correct" : "Correct Answer";
-              status.appendChild(lbl);
+          if (isAnswered) {
+            if (optIdx === q.answerIndex) {
+              btn.classList.add('correct');
+              const status = document.createElement('span');
+              status.className = 'option-status';
+              status.textContent = selectedIndex === q.answerIndex ? '✓ Correct' : '✓ Correct Answer';
               btn.appendChild(status);
-            } else if (hasAnswered && idx === chosenIndex && idx !== q.correctIndex) {
-              const status = document.createElement("span");
-              status.className = "option-status";
-              status.appendChild(createCrossIcon());
-              const lbl = document.createElement("span");
-              lbl.textContent = "Wrong";
-              status.appendChild(lbl);
+            } else if (optIdx === selectedIndex) {
+              btn.classList.add('wrong');
+              const status = document.createElement('span');
+              status.className = 'option-status';
+              status.textContent = '✗ Wrong';
               btn.appendChild(status);
             }
+          }
 
-            btn.addEventListener("click", function () {
-              if (!Object.prototype.hasOwnProperty.call(selectedAnswers, q.id)) {
-                selectedAnswers[q.id] = idx;
-                saveAnswers();
-                const updatedCard = buildQuestionCard(q);
-                card.replaceWith(updatedCard);
-                renderTabs();
-                renderStats();
-                if (!scorePanelEl.hidden) {
-                  updateScorePanel();
-                }
-              }
-            });
-
-            optionsGroup.appendChild(btn);
+          btn.addEventListener('click', () => {
+            if (selections[q.id] !== undefined) return;
+            selections[q.id] = optIdx;
+            render();
           });
 
-          card.appendChild(optionsGroup);
-
-          if (hasAnswered) {
-            const banner = document.createElement("div");
-            banner.className = "feedback-banner " + (isCorrectChoice ? "correct" : "wrong");
-
-            if (isCorrectChoice) {
-              banner.appendChild(createCheckIcon());
-              const msg = document.createElement("span");
-              msg.textContent = "Correct! ";
-              const ansText = document.createElement("strong");
-              ansText.textContent = q.options[q.correctIndex];
-              msg.appendChild(ansText);
-              banner.appendChild(msg);
-            } else {
-              banner.appendChild(createCrossIcon());
-              const msg = document.createElement("span");
-              msg.textContent = "Wrong. Correct Answer: ";
-              const ansText = document.createElement("strong");
-              ansText.textContent = q.options[q.correctIndex];
-              msg.appendChild(ansText);
-              banner.appendChild(msg);
-            }
-
-            card.appendChild(banner);
-          }
-
-          return card;
-        }
-
-        function renderQuestions() {
-          const activeMod = MODULES.find(function (m) {
-            return m.id === activeModuleId;
-          });
-          moduleHeadingEl.textContent = activeMod.heading;
-          moduleQuestionCountEl.textContent = activeMod.questions.length + " Questions";
-
-          questionsContainerEl.textContent = "";
-
-          for (const q of activeMod.questions) {
-            questionsContainerEl.appendChild(buildQuestionCard(q));
-          }
-        }
-
-        function renderAll() {
-          renderTabs();
-          renderStats();
-          renderQuestions();
-          if (!scorePanelEl.hidden) {
-            updateScorePanel();
-          }
-        }
-
-        function showScore() {
-          scorePanelEl.hidden = false;
-          updateScorePanel();
-          scorePanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-
-        topShowScoreBtn.addEventListener("click", showScore);
-        bottomShowScoreBtn.addEventListener("click", showScore);
-
-        resetModuleBtn.addEventListener("click", function () {
-          const activeMod = MODULES.find(function (m) {
-            return m.id === activeModuleId;
-          });
-          for (const q of activeMod.questions) {
-            delete selectedAnswers[q.id];
-          }
-          saveAnswers();
-          renderAll();
+          optsList.appendChild(btn);
         });
 
-        resetAllBtn.addEventListener("click", function () {
-          selectedAnswers = {};
-          saveAnswers();
-          renderAll();
-        });
+        card.appendChild(optsList);
 
-        renderAll();
-      })();
-    </script>
-  </body>
+        if (isWrong) {
+          const feedback = document.createElement('div');
+          feedback.className = 'answer-feedback';
+          feedback.textContent = 'Answer: ' + q.options[q.answerIndex];
+          card.appendChild(feedback);
+        }
+
+        questionsEl.appendChild(card);
+      });
+    }
+
+    function render() {
+      const mod = QUIZ_MODULES[activeModuleIndex];
+      const stats = computeStats(mod);
+      renderTabs();
+      renderModuleHeader(mod, stats);
+      renderQuestions(mod);
+      renderScorePanel(mod, stats);
+    }
+
+    function resetActiveModule() {
+      const mod = QUIZ_MODULES[activeModuleIndex];
+      answersByModule[mod.id] = {};
+      scoreVisibleByModule[mod.id] = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    showScoreBtn.addEventListener('click', () => {
+      const mod = QUIZ_MODULES[activeModuleIndex];
+      scoreVisibleByModule[mod.id] = true;
+      renderScorePanel(mod, computeStats(mod));
+      scorePanelEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    resetTopBtn.addEventListener('click', resetActiveModule);
+    resetBottomBtn.addEventListener('click', resetActiveModule);
+
+    render();
+  </script>
+</body>
 </html>
